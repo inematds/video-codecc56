@@ -4,7 +4,7 @@ Um quarto vazio vira três: simples, médio e caprichado. As paredes, a janela e
 
 A faixa aparece só na plaquinha amarela: 1, 2 e 3. Não há preço na tela, e os móveis são inventados, só como exemplo.
 
-**Inspirado em:** o mesmo quarto com três orçamentos, de @mika_systems (caso 12): https://www.evalcases.com/cases/opus-5-6-same-room-three-budgets. A cena é nossa, feita do zero. Não vimos nem copiamos o código do autor.
+**Inspirado em:** o mesmo quarto com três orçamentos, de @mika_systems (caso 12 do IDEIAS.md): https://www.evalcases.com/cases/opus-5-6-same-room-three-budgets. A cena é nossa, feita do zero. Não vimos nem copiamos o código do autor.
 
 ## Como rodar
 
