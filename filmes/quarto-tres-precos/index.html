@@ -1,0 +1,27 @@
+<!doctype html><html lang="pt-br"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>O mesmo quarto, três jeitos</title>
+<style>html,body{margin:0;background:#0c0c10;height:100%}canvas{display:block;max-width:100vw;max-height:100vh;margin:auto}</style>
+<canvas id="tela"></canvas>
+<script>window.onerror=(m)=>console.error(m);</script>
+<script type="module">
+// O navegador às vezes perde a placa de vídeo logo depois de abrir, e tudo que já estava montado some (quadro preto, textura preta).
+// Por isso: monta a cena, desenha um quadro, espera a placa firmar e, se houve perda, joga fora e monta de novo.
+const espera = (ms) => new Promise((r) => setTimeout(r, ms)), render = new URLSearchParams(location.search).get('render');
+async function monta() {
+  const erroDeVerdade = console.error;
+  for (let n = 1; n <= 5; n++) {
+    let perdeu = false; const guardados = [];
+    const velha = document.getElementById('tela'), tela = document.createElement('canvas'); tela.id = 'tela'; velha.replaceWith(tela);
+    tela.addEventListener('webglcontextlost', () => { perdeu = true; });
+    console.error = (...a) => guardados.push(a);
+    try {
+      const { FILME, renderer } = await import(`./motor.js?tentativa=${n}`);
+      await FILME.desenhar(FILME.duracao * 0.97); if (render) await espera(1800);
+      if (renderer.getContext().isContextLost()) perdeu = true;
+      if (!perdeu) { console.error = erroDeVerdade; guardados.forEach((a) => console.error(...a)); Object.assign(window.FILME, FILME); FILME.anda?.(); return true; }
+    } catch (e) { if (!perdeu) { console.error = erroDeVerdade; throw e; } }
+    console.error = erroDeVerdade; console.warn(`a placa de vídeo reiniciou; montando de novo (${n})`); await espera(1500);
+  }
+  throw new Error('a placa de vídeo reiniciou cinco vezes seguidas');
+}
+window.FILME = { tela: document.getElementById('tela') }; window.FILME.pronto = monta();
+</script></html>
