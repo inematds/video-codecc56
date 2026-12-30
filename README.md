@@ -1,10 +1,16 @@
 # 🎬 Cinema em Código
 
+[![Cinema em Código](guia/assets/banner.jpg)](https://inematds.github.io/video-codecc56/guia/)
+
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## O que é
 
 **Cinema em Código** é um kit grátis para quem viu os vídeos feitos com o Claude Opus 5.6 e quer fazer o seu. Ele traz 21 ideias que já saíram do papel, com a fonte de cada uma, dez pedidos prontos para copiar e um manual que leva um vídeo feito em código do "parece brinquedo" até a cara de cinema. Não usa câmera, foto nem gerador de vídeo por IA: a IA escreve o código e o seu computador desenha cada quadro. Você precisa do Claude Code ou do Codex.
+
+## 📖 Guia de uso
+
+Veja a escada dos seis degraus, os cinco caminhos e as ideias com a fonte: **https://inematds.github.io/video-codecc56/guia/**
 
 ## Peça para a sua IA
 
@@ -33,13 +39,14 @@ Este kit serve para você transformar uma ideia sua em vídeo, página ou painel
 - **[Estúdio](estudio/)**: a lente de cinema (`lente.js`), o renderizador (`render.mjs`) e o conferidor de vídeo (`conferir.py`).
 - **[O relógio por dentro](filmes/relogio)**: a cena de prova, com os seis degraus para comparar.
 - **[A casa que se abre](filmes/casa)**: o teste do manual, feito por uma sessão nova da IA que só leu este kit.
+- **[Playbook](PLAYBOOK.md)**: da pasta vazia ao primeiro vídeo conferido, com cada arquivo e cada teste.
 
 ## Três visões
 
 | Visão | Onde | Para quê |
 |---|---|---|
-| **Roadmap** | o guia | entender as ideias e escolher a sua |
-| **Playbook** | [MANUAL.md](MANUAL.md) | fazer o vídeo do zero até o acabamento |
+| **Roadmap** | [guia](https://inematds.github.io/video-codecc56/guia/) | entender as ideias e escolher a sua |
+| **Playbook** | [PLAYBOOK.md](PLAYBOOK.md) | sair da pasta vazia e chegar ao primeiro vídeo conferido; o [MANUAL.md](MANUAL.md) cuida da beleza |
 | **Kit** | este repositório | os arquivos que já funcionam |
 
 ## Instalação técnica

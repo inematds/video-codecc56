@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="guia-formato" content="2.1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinema em Código: make your video with Claude Opus 5.6</title>
+<meta name="description" content="You've seen the videos made with Opus 5.6. Here you pick an idea, copy the prompt, and follow the guide so your code-made video looks like a movie.">
+<meta property="og:title" content="You've seen those videos. Now make yours.">
+<meta property="og:description" content="Checked ideas, ready-made prompts, and the code video guide. Free at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/video-codecc56/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/video-codecc56/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/video-codecc56/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/video-codecc56/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+
+/* ===== formato 2.1: soma ao CSS do modelo v2.0. A quantidade de partes é a do projeto ===== */
+:root{--okbg:#10231f}
+body.light{--okbg:#e3f5f0}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:20;background:var(--fill);color:var(--tinta);padding:10px 16px;border-radius:10px}
+.h2b{margin-top:44px}
+[hidden]:not([hidden=until-found]){display:none!important}
+h4,h5{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.2;letter-spacing:-.01em}
+
+/* mapa: 4 portas */
+.mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:30px}
+.mp{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--txt);text-decoration:none;padding-bottom:18px;transition:border-color .2s}
+.mp:hover{border-color:var(--amb)}
+.mp img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:6px}
+.mp>span,.mp>b{margin:0 16px}
+.mp-n{font:600 .9rem Sora,sans-serif;color:var(--amb-t)}
+.mp b{font:800 1.1rem/1.25 Sora,sans-serif;letter-spacing:-.01em}
+.mp-d{color:var(--mut);font-size:.95rem;line-height:1.5}
+
+/* trilha presa no topo enquanto se lê os níveis */
+.trilha{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(88px,1fr);overflow-x:auto;scrollbar-width:none;gap:8px;position:sticky;top:0;z-index:6;background:var(--bg);padding:14px 0 10px;margin:30px 0 34px}
+.trilha a{border-top:4px solid var(--line);padding:9px 0;min-height:44px;color:var(--mut);text-decoration:none;font:600 .95rem/1.3 Sora,sans-serif}
+.trilha a.visto{border-color:var(--dash)}
+.trilha a[aria-current]{border-color:var(--fill);color:var(--txt);font-weight:800}
+.trilha a:hover{color:var(--txt)}
+
+.parte{scroll-margin-top:84px}
+.parte+.parte{margin-top:72px}
+.js .parte+.parte{margin-top:0}
+.p-tit{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;text-wrap:balance;max-width:18em}
+.p-tit:focus{outline:none}
+.resposta{font-size:clamp(1.15rem,1.9vw,1.35rem);line-height:1.5;max-width:36em;margin:16px 0 34px}
+.resposta b{color:var(--amb-t)}
+body.light .resposta b{background:linear-gradient(transparent 62%,#FACC15 62%)}
+.parte h4{font-size:clamp(1.15rem,2.1vw,1.4rem);font-weight:800}
+
+/* o desenho em que a pessoa mexe */
+.lab{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.lab h4{margin-bottom:18px}
+.op-t{font:600 .95rem Sora,sans-serif;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button,.chave{font:600 1rem/1.3 Inter,sans-serif;color:var(--txt);background:var(--card);border:1px solid var(--dash);border-radius:10px;padding:10px 15px;min-height:46px;cursor:pointer;text-align:left}
+.ops button:hover,.chave:hover{border-color:var(--amb)}
+.ops button[aria-pressed=true]{border-color:var(--amb);box-shadow:inset 0 0 0 1px var(--amb)}
+body.light .ops button[aria-pressed=true]{background:var(--dica)}
+.chave{display:inline-flex;align-items:center;gap:12px;margin-top:14px}
+.chave i{flex:none;width:46px;height:26px;border-radius:99px;background:var(--dash);position:relative;transition:background .2s}
+.chave i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.chave[aria-pressed=true] i{background:var(--ok)}
+.chave[aria-pressed=true] i::after{transform:translateX(20px)}
+[data-conta][aria-pressed=true] i{background:var(--bad)}
+.chaves{display:flex;flex-wrap:wrap;gap:8px}.chaves .chave{margin:0}
+.cx,.lugar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;transition:border-color .25s,background .25s}
+.cx h5,.lugar h5{font-size:1rem;margin-bottom:10px}
+.cx small{display:block;color:var(--mut);font-size:.95rem;line-height:1.5;margin-top:8px}
+.moral{margin-top:18px;font-weight:600;font-size:1.08rem;min-height:3.2em;max-width:40em}
+.mini{color:var(--mut);font-size:.93rem;margin-top:16px}
+
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.lugar ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lugar li{border:1px solid var(--line);border-radius:10px;padding:10px 13px;transition:opacity .25s}
+.lugar.com li{border-color:var(--ok);background:var(--okbg)}
+.fechada .emp{border-color:var(--bad);background:var(--badbg)}
+.fechada .emp li{text-decoration:line-through;color:var(--mut);border-style:dashed}
+.fechada .emp h5::after{content:" · " attr(data-fechada);color:var(--bad)}
+
+.cena{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);margin-top:20px}
+.arq{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:500 .95rem/1.4 "JetBrains Mono",monospace;color:var(--mut)}
+.arq+.arq{margin-top:8px}
+.arq span{font:600 .93rem/1.4 Inter,sans-serif}
+.arq.lido{border-color:var(--ok);background:var(--okbg);color:var(--txt)}.arq.lido span{color:var(--ok)}
+.arq.sumiu{border-style:dashed}
+.fio{display:grid;place-items:center}
+.fio i{display:block;width:100%;height:4px;background:var(--ok)}
+.corta .fio i{background:repeating-linear-gradient(90deg,var(--bad) 0 8px,transparent 8px 16px)}
+.fala{border:1px solid var(--ok);background:var(--okbg);border-radius:12px;padding:13px 15px}
+.corta .fala{border-color:var(--bad);background:var(--badbg)}
+
+.rota{display:grid;grid-template-columns:minmax(0,.7fr) 64px minmax(0,1.15fr) minmax(0,1.15fr);margin-top:20px}
+.rota .roda{border-color:var(--ok);background:var(--okbg)}
+.rota .criou{margin-left:14px;border-style:dashed}
+.rota .criou.igual{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.gr{font:800 1.2rem/1.25 Sora,sans-serif}
+.fichinha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 0}
+.fichinha dt{font:600 .95rem Sora,sans-serif;color:var(--mut)}
+.fichinha dd{margin:4px 0 0;font-weight:500}
+
+.fila{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fila li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;align-content:start;min-height:92px}
+.fila b{font:800 1rem Sora,sans-serif}
+.fila .sim{border-color:var(--ok);background:var(--okbg)}
+.fila .nao{border-color:var(--bad);background:var(--badbg)}
+.fila .pula{border-style:dashed;color:var(--mut)}
+
+/* faça */
+.faca-t{margin:48px 0 16px}
+.faz{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.faz li{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faz li>div{padding:16px 18px;min-width:0}
+.faz li>div+div{border-left:1px solid var(--line)}
+.faz h5{font-size:.95rem;font-weight:600;color:var(--mut);margin-bottom:6px;letter-spacing:0}
+.faz li>div:first-child h5{color:var(--amb-t)}
+main code{font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.quiz{margin-top:48px}
+.quiz>p{margin:10px 0 14px;max-width:42em}
+.quiz .dito{margin:12px 0 0;min-height:1.6em;font-weight:600}
+.quiz [data-r=certo]{border-color:var(--ok);background:var(--okbg)}
+.quiz [data-r=errado]{border-color:var(--bad);background:var(--badbg)}
+
+.fundo{margin-top:40px}
+.fundo h4{margin-bottom:12px}
+.fundo details,.dobras details{border-top:1px solid var(--line)}
+.fundo details:last-child{border-bottom:1px solid var(--line)}
+.dobras{margin-top:34px}
+.fundo summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 2px;min-height:48px;font:600 1.02rem/1.35 Sora,sans-serif}
+.fundo summary::-webkit-details-marker{display:none}
+.fundo summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+.fundo details[open] summary::after{content:"\2212"}
+.fundo details>p{padding:0 2px 18px;max-width:44em}
+.fundo .tabela-wrap,.lado .tabela-wrap{margin:4px 0 16px}
+.fundo .tabela{min-width:0}
+.dobras details>p,.dobras details>.duas{margin:0 0 20px;padding:0 2px;color:var(--txt);max-width:none}
+.dobras details[id]{scroll-margin-top:20px}
+.guarde{margin-top:26px;border:2px solid var(--fill);border-radius:14px;padding:18px 22px;font:600 clamp(1.1rem,2vw,1.3rem)/1.4 Sora,sans-serif}
+.guarde span{display:block;font-size:.95rem;color:var(--amb-t);margin-bottom:4px}
+.passa{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.lado{margin-top:76px}.lado h3{font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800;margin-bottom:16px}
+.questao{margin-top:0;padding-top:24px;border-top:1px solid var(--line)}
+.questao .q-tit{font-size:1.25rem;margin-bottom:14px}
+
+@media(max-width:900px){
+  .mapa{grid-template-columns:1fr 1fr}
+  .faz li{grid-template-columns:1fr}
+  .faz li>div+div{border-left:0;border-top:1px solid var(--line)}
+  .faz li>div{padding:13px 18px}
+}
+@media(max-width:680px){
+  .mapa{grid-template-columns:1fr;gap:12px}
+  .mp{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:4px 14px;padding:0}
+  .mp img{grid-row:1/4;height:100%;aspect-ratio:auto;margin:0}
+  .mp>span,.mp>b{margin:0 14px 0 0}.mp-n{padding-top:14px}.mp-d{padding-bottom:14px}
+  .cena,.rota{grid-template-columns:1fr}
+  .fio{height:30px}.fio i{width:4px;height:100%}
+  .corta .fio i{background:repeating-linear-gradient(0deg,var(--bad) 0 8px,transparent 8px 16px)}
+  .rota .criou{margin:10px 0 0}
+  .dois{grid-template-columns:1fr}
+  .fichinha{grid-template-columns:1fr;gap:12px}
+  .fila{grid-template-columns:1fr;gap:8px}.fila li{grid-template-columns:84px minmax(0,1fr);min-height:0}
+  .trilha a{font-size:.875rem}
+  .ops button{flex:1 1 auto}
+  .passa .btn{flex:1 1 100%}
+}
+@media(max-width:400px){.trilha{gap:5px}.trilha a{font-size:.8125rem;letter-spacing:-.02em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.parte[hidden]{display:block!important}.trilha,.passa{display:none}}
+.antes{margin:0 0 16px;max-width:46em;color:var(--mut)}.antes b{color:var(--txt)}
+@media(max-width:640px){.tabela.empilha{min-width:0;display:block}.empilha thead{display:none}.empilha tbody,.empilha tr,.empilha th,.empilha td{display:block}
+.empilha tr{padding:14px 16px;border-top:1px solid var(--line)}.empilha tr:first-child{border-top:0}.tabela.empilha th{border:0;padding:0 0 6px;font:800 1.1rem Sora,sans-serif}.tabela.empilha td{border:0;padding:3px 0}
+.empilha td::before{content:attr(data-c) ": ";color:var(--mut)}.lado .tabela-wrap::before{display:none}.lado .tabela-wrap{background:none}}
+.bloco.questao,.bloco.questao:first-of-type{padding:24px;border:1px solid var(--line)}
+#comecar>.antes{margin:18px 0 0;max-width:40em}
+@media(max-width:480px){.bloco.questao,.bloco.questao:first-of-type{padding:18px}}
+
+/* ===== v2.1 (25/12/2026): cor de sempre: preto e amarelo; quem traz cor são as imagens ===== */
+body{--cor:var(--amb-t);--corf:var(--fill)}
+.mp-n{color:var(--cor)}.mp:hover{border-color:var(--corf)}
+.trilha a.cor1,.trilha a.cor2,.trilha a.cor3,.trilha a.cor4{border-top-width:5px}
+.trilha a[aria-current]{border-color:var(--corf);color:var(--cor)}
+.p-topo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:34px}
+.p-topo figure{margin:0}.p-topo img{display:block;width:100%;height:auto;border-radius:16px}
+.p-topo .resposta{margin-bottom:0}
+.parte .resposta b{color:var(--cor)}body.light .parte .resposta b{background:none}
+.lab .ops button[aria-pressed=true]{border-color:var(--corf);box-shadow:inset 0 0 0 1px var(--corf)}
+.faca-cab{margin:64px 0 18px;padding-top:44px;border-top:1px solid var(--line)}
+.faca-cab .kicker{color:var(--cor);border-color:var(--corf)}
+.faca-cab .faca-t{margin:0;font-size:clamp(1.5rem,3.2vw,2.1rem);text-wrap:balance}
+.faz li>div:first-child h5{color:var(--cor)}
+.parte .guarde{border-color:var(--corf)}.parte .guarde span{color:var(--cor)}
+.lado tr[class^=cor] th{color:var(--cor)}
+#passos .passos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+#passos .passo{display:flex;flex-direction:column}#passos .passo .porque{margin-bottom:16px}
+#passos .passo .ir{margin-top:auto;align-self:flex-start;font:600 1rem Sora,sans-serif;color:var(--cor);text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
+.onde{margin-top:24px}
+@media(max-width:900px){.p-topo{grid-template-columns:1fr}#passos .passos{grid-template-columns:1fr}}
+@media(max-width:680px){.faca-cab{margin-top:44px;padding-top:32px}}
+
+.q-foto{display:block;width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:16/8;object-fit:cover;margin:-24px -24px 22px;border-radius:13px 13px 0 0}
+.kit-foto{margin:0 0 34px}.kit-foto img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:16px}
+@media(max-width:480px){.q-foto{width:calc(100% + 36px);margin:-18px -18px 18px}}
+
+.faca-cab{scroll-margin-top:64px}
+@media(max-width:900px){.topo .menu{display:flex;order:9;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 0 10px;scrollbar-width:none}
+.topo .menu a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:var(--txt)}}
+@media(max-width:540px){#custos td[data-c]::before{content:attr(data-c) ": ";color:var(--mut)}#custos td{color:var(--txt)}}
+
+.sub+.parte .p-topo{margin-top:34px}
+/* desenho pronto: .ops[data-grupo] com botões data-ver, e um [data-caso] para cada combinação */
+.lab [data-grupo]+[data-grupo]{margin-top:10px}.lab [data-caso]{margin-top:18px}.lab [data-caso] p{margin:8px 0 0;max-width:42em}
+
+.deg img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:14px}
+.filme{margin:28px 0 0}.filme video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#000}
+.filme+.numeros{margin-top:28px}
+figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
+.vitrine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 34px}.vitrine figure{margin:0}.vitrine img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+#ideias .tabela{table-layout:fixed;min-width:0}#ideias .tabela th{font-weight:600;white-space:normal}#ideias .tabela th:first-child{width:36%}#ideias .tabela thead th:nth-child(2){width:28%}
+#ideias .tabela td,#ideias .tabela th{overflow-wrap:break-word}
+@media(min-width:1000px){.mapa{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#importantes .bloco.questao{margin-top:28px}
+@media(max-width:640px){#ideias .tabela-wrap::before,#ideias .tabela-wrap::after{display:none}#ideias .tabela-wrap{background:none}#ideias .tabela th:first-child{width:auto}#ideias .tabela.empilha th{font-size:1rem;line-height:1.35}}
+.placa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:0 0 14px!important;max-width:none!important;padding:14px 16px;border-radius:10px;border:1px solid var(--ok);background:var(--okbg)}
+.placa b{font:800 1.15rem Sora,sans-serif}.placa i{margin-left:auto;font:700 1rem "JetBrains Mono",monospace}
+.placa.est{border-style:dashed;border-color:var(--amb)}.placa.nao{border-color:var(--bad);background:var(--badbg)}
+@media(max-width:680px){.vitrine{grid-template-columns:1fr 1fr;gap:12px}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎬 Cinema em Código</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#quem">Where to start</a><a href="#passos">How to do it</a><a href="#jeitos">5 paths</a><a href="#ideias">The ideas</a><a href="#custos">How much it costs</a><a href="#comecar">Get the kit</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Cinema em Código</span> <span class="esp">What you can create with Claude Opus 5.6</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">You've seen these videos.</span> <span class="l">Nobody filmed a thing.</span> <span class="l">Now make your own.</span></span>
+</h1>
+<p class="lead">A race in the rain, New York ripped off the ground, the life of a squirrel: the AI wrote the code and the computer drew every frame. Here you pick an idea, copy the ready-made prompt, and follow the manual that takes your video from “looks like a toy” to a movie look.</p>
+</div>
+<figure class="f2"><img alt="Banner for the Cinema em Código guide" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copy the prompt and start</a>
+<a class="btn ghost" href="#ideias">See the ideas</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free kit. You chat; the AI does the coding.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>You need Claude Code or Codex, included in your subscription.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The watch in the picture came from this kit: 12 seconds, drawn in under 2 minutes on our machine.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Golden watch gears, with a ruby and blue screws, drawn entirely with code" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main id="conteudo">
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">What this kit is for</p>
+<p class="frase"><strong>You want to make your own, not just watch other people's.</strong> This free kit gives you three things:</p>
+<ul class="tres-j">
+<li><b>the ideas:</b> what each person made, what we checked at the source, and what you can do with it;</li>
+<li><b>ready-made prompts:</b> text you copy, fill in where you see brackets, and paste into the AI;</li>
+<li><b>the code video manual:</b> six steps, from the simple version to movie-style light, lens, motion, and sound.</li>
+</ul>
+<p class="mut">A code video is a video nobody filmed: the AI writes the instructions for the scene, and your computer draws it frame by frame. No camera, photos, or AI video generator involved.</p>
+<p class="analogia"><b>Like in everyday life:</b> it's a cake recipe, not a photo of the cake. With the recipe, you can change the filling and bake it again. With the photo, you can only look.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Where to start</p>
+<h2>Pick the sentence that sounds like you</h2>
+<p class="sub">There are five paths. Start with any of them. The first is the one the manual teaches in depth.</p>
+<div class="mapa">
+<a class="mp" href="#parte-1"><img alt="Rotating clock part with a motion trail" height="507" loading="lazy" src="../assets/quem-1.jpg" width="760"><span class="mp-n">1 · Video made with code</span><b>“I want a nice video, but I have no way to film it.”</b><span class="mp-d">A product, an intro, a lesson, or a story.</span></a>
+<a class="mp" href="#parte-2"><img alt="Miniature room with a price tag on each piece of furniture" height="507" loading="lazy" src="../assets/quem-2.jpg" width="760"><span class="mp-n">2 · Proposal and showcase</span><b>“My client can't picture it.”</b><span class="mp-d">Stores, decorating, remodeling, real estate, or used goods.</span></a>
+<a class="mp" href="#parte-3"><img alt="3D night map of public transit in Amsterdam" height="507" loading="lazy" src="../assets/quem-3.jpg" width="760"><span class="mp-n">3 · Map and dashboard</span><b>“The data is public, but no one understands it.”</b><span class="mp-d">Buses, construction, rain, or your sales. Image: @mtttmmrmns.</span></a>
+<a class="mp" href="#parte-4"><img alt="Old paper seen through a magnifying glass" height="507" loading="lazy" src="../assets/quem-4.jpg" width="760"><span class="mp-n">4 · Idle papers and videos</span><b>“I have a pile that no one opens.”</b><span class="mp-d">Old letters, training videos, saved links.</span></a>
+<a class="mp" href="#parte-5"><img alt="Shredded paper strips coming back together into sheets" height="507" loading="lazy" src="../assets/quem-5.jpg" width="760"><span class="mp-n">5 · What doesn't add up</span><b>“Can AI really do that?”</b><span class="mp-d">Lies written on a face, shredded paper, and other cases.</span></a>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner showing what the guide delivers" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">How to do it</p>
+<h2>From idea to result in 4 steps</h2>
+<p class="sub">This works for all five paths. The AI does the long work. You make the choices and check the results.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Pick the idea and gather your material</h3></header>
+<div class="quem"><span class="tag">You</span><p>A photo with measurements, a list with prices, a video, a sentence that describes the scene.</p></div>
+<p class="porque"><span>Why</span> Without something of your own, your result looks like everyone else's.</p>
+<a class="ir" href="#parte-2">See what material to bring, in path 2</a></article>
+<article class="passo">
+<header><span class="n">2</span><h3>Paste the ready-made prompt</h3></header>
+<div class="quem"><span class="tag">You</span><p>Replace what's in brackets and paste it into Claude Code or Codex.</p></div>
+<div class="quem"><span class="tag">The AI</span><p>Reads the kit, asks questions, and builds a first version that is still simple.</p></div>
+<p class="porque"><span>Why</span> The prompt already says how to check the work and what not to do.</p>
+<a class="ir" href="#parte-3">See a prompt, in path 3</a></article>
+<article class="passo">
+<header><span class="n">3</span><h3>Approve a sample before the rest</h3></header>
+<div class="quem"><span class="tag">The AI</span><p>Shows just a little: three frames of the video, one item from the online display, one row of the table.</p></div>
+<div class="quem"><span class="tag">You</span><p>Say what's off. Only then does it polish the work.</p></div>
+<p class="porque"><span>Why</span> Changes are cheap at the start. Changes at the end mean starting over.</p>
+<a class="ir" href="#parte-1">Do it now, in path 1</a></article>
+<article class="passo">
+<header><span class="n">4</span><h3>Check it and publish</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>For video, the kit's checker looks for black frames, frozen images, blown-out whites, and sound at the wrong volume.</p></div>
+<div class="quem"><span class="tag">You</span><p>Look at it on your phone and compare prices, names, and numbers with your material.</p></div>
+<p class="porque"><span>Why</span> The AI makes mistakes while sounding sure of itself.</p>
+<a class="ir" href="#parte-4">Practice checking, in path 4</a></article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">The 5 paths</p>
+<h2>What do you want to create first?</h2>
+<p class="sub">Open one path at a time. Each has something to play with, the prompt to copy, and a tip to avoid mistakes.</p>
+<nav class="trilha" aria-label="The 5 paths"><a href="#parte-1">1. Video made with code</a><a href="#parte-2">2. Proposal and showcase</a><a href="#parte-3">3. Map and dashboard</a><a href="#parte-4">4. Still paper and video</a><a href="#parte-5">5. What doesn't match</a></nav>
+
+<article class="parte" id="parte-1" aria-labelledby="p1h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p1h">How does a video made with code get a movie look?</h3>
+<p class="resposta">By climbing <b>a six-step ladder</b>, one step at a time. If you just ask for “a 3D clock,” you get the right shapes with flat lighting. The things your eye learned from movies, like reflections, blur, and trails, only show up when you ask for them.</p>
+</div><figure><img alt="Two race cars in the rain, in a video made with code" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"><figcaption>A race made with code alone. Video by <a href="https://x.com/alexalbert__/status/2135115179168072052" target="_blank" rel="noopener">@alexalbert__</a></figcaption></figure></div>
+<div class="lab">
+<h4>Climb the ladder and watch the same scene change</h4>
+<div class="ops" data-grupo role="group" aria-label="Ladder step"><button type="button" data-ver="1">1. Shape</button><button type="button" data-ver="2">2. Light</button><button type="button" data-ver="3">3. Detail</button><button type="button" data-ver="4">4. Lens</button><button type="button" data-ver="5">5. Motion</button><button type="button" data-ver="6">6. Finish</button></div>
+<div aria-live="polite">
+<div class="cx deg" data-caso="1"><img alt="Clock at step 1: smooth shapes, no shadows" height="619" src="../assets/degrau-1.jpg" width="1100"><h5>Pieces in place, in plain color</h5><p>Check the proportions and framing.</p></div>
+<div class="cx deg" data-caso="2"><img alt="Clock at step 2: metal under studio lighting" height="619" loading="lazy" src="../assets/degrau-2.jpg" width="1100"><h5>Metal that reflects light boxes</h5><p>The bright spots are still blown out.</p></div>
+<div class="cx deg" data-caso="3"><img alt="Clock at step 3: scratches, texture, and shadows" height="619" loading="lazy" src="../assets/degrau-3.jpg" width="1100"><h5>Rounded edges, scratches, and shadows</h5><p>Up close, there’s still plenty to see.</p></div>
+<div class="cx deg" data-caso="4"><img alt="Clock at step 4: blurred background" height="619" loading="lazy" src="../assets/degrau-4.jpg" width="1100"><h5>One point in focus, the rest soft</h5><p>Your eye goes right to the subject.</p></div>
+<div class="cx deg" data-caso="5"><img alt="Clock at step 5: spinning parts that leave trails" height="619" loading="lazy" src="../assets/degrau-5.jpg" width="1100"><h5>Spinning things leave a trail</h5><p>Look at the wheel at the top.</p></div>
+<div class="cx deg" data-caso="6"><img alt="Clock at step 6: movie-style color and glow" height="619" loading="lazy" src="../assets/degrau-6.jpg" width="1100"><h5>Color, glow, and film grain</h5><p>The warm light settles down and the background gets darker.</p></div>
+</div>
+</div>
+<figure class="filme"><video controls playsinline preload="metadata" width="1280" height="720" poster="/video-codecc56/guia/assets/relogio-capa.jpg" src="../assets/relogio.mp4" aria-label="Inside the clock, a 12-second film with sound"></video><figcaption>The finished film, with sound. Both picture and sound came from this kit’s code.</figcaption></figure>
+<div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">Your scene, approved in three frames</h4></div>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>“Use the Cinema em Código kit and follow the manual. The scene: [one sentence]. Show me three simple frames, beginning, middle, and end, and wait for my OK.”</p></div><div><h5>What you get</h5><p>Three rough images, like step 1. They’re supposed to look ugly.</p></div><div><h5>If it goes wrong</h5><p>Can’t tell what the subject is in the small image? Ask for different framing before you talk about lighting.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“Go up one step at a time. At each one, open the image, name the three worst flaws, and fix them.”</p></div><div><h5>What you get</h5><p>The same scene, better with each round.</p></div><div><h5>If it goes wrong</h5><p>Metal looks like plastic? “Add light boxes for it to reflect.”</p></div></li>
+</ol>
+<div class="quiz"><h4>Check that it’s clear</h4>
+<p>Bia got the three frames. The product came out small and cut off at the edge. What should Bia ask for now?</p>
+<div class="ops"><button type="button" data-q="Blur doesn’t fix framing.">A blurrier background</button><button type="button" data-q="ok|Correct. First the lower step, then the beauty.">Different framing, still without lighting</button><button type="button" data-q="That would mean paying to polish a badly framed scene.">The final video, to get a better look</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Dig deeper</h4>
+<details><summary>What’s the trick behind the blur and the trails?</summary><p>The computer draws the same frame 64 times, slightly shifting the lens, the moment, and the light each time, and then averages them. Whatever is out of focus spreads out. Whatever moves fast turns into a trail. It’s what a camera does with light.</p></details>
+<details><summary>Why do it with code instead of a video generator?</summary><p>Because you can change just one thing. In the race, the car’s color is one line of code: change it and draw again, without touching anything else. The price is the work involved: realistic faces, bodies, water, and fabric aren’t this method’s strong suit.</p></details>
+<details><summary>Can you combine the two?</summary><p>Yes, by taking the mixed path. Claude becomes the director: it writes what you see first, where the camera goes, and how one scene leads into the next. Code creates the first and last frames, and an AI video generator connects the two with a realistic look. You lose some control: letters and shapes may change. These generators usually charge money, so check first. For a recurring character, start with a reference sheet showing it from the front, side, and back. A film about a crab has already been made this way.</p></details>
+<details><summary>How long is each scene?</summary><p>From 5 to 15 seconds. A longer film is a series of short scenes. Avenox’s 3-minute film about the singularity has the whole plan in a single file, with open code.</p></details>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> it’s like painting a house. No one picks the picture for the wall before plastering it.</p>
+<p class="guarde"><span>Remember this</span> Three simple frames first. A nice lens won’t save a badly framed scene.</p>
+</article>
+
+<article class="parte" id="parte-2" aria-labelledby="p2h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p2h">How do you help clients see it before they buy?</h3>
+<p class="resposta">Show <b>their own space, with measurements and prices</b>, instead of describing it. People have already made the same bedroom in three budgets and a 3D apartment where every piece of furniture has a tag: you walk around, tap, and see the price.</p>
+</div><figure><img alt="Miniature house opened up floor by floor, with furniture inside" height="505" loading="lazy" src="../assets/parte-2.jpg" width="900"><figcaption>The house that opens up: a film from this kit, made with code.</figcaption></figure></div>
+<div class="lab">
+<h4>What do you have on hand today?</h4>
+<div class="ops" data-grupo role="group" aria-label="Material you have"><button type="button" data-ver="foto">A photo and one measurement</button><button type="button" data-ver="lista">A list of items with prices</button><button type="button" data-ver="nada">Just the idea</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="foto"><h5>You can make three proposals</h5><p>The measurement of one wall puts everything else to scale. The AI puts together three versions of the room, with prices and stores. Windows, doors, and outlets stay where they are.</p></div>
+<div class="cx" data-caso="lista"><h5>You can make a showroom</h5><p>Each item becomes a simple object in the right proportion. Tap it, and the price appears. Anything not on the list stays out.</p></div>
+<div class="cx" data-caso="nada"><h5>You can make a film, not a proposal</h5><p>Without measurements and prices, the AI will make up both. Create a scene that wows, like the house that opens up, and get the measurements later.</p></div>
+</div>
+</div>
+<figure class="filme"><video controls playsinline preload="metadata" width="1280" height="720" poster="/video-codecc56/guia/assets/casa-capa.jpg" src="../assets/casa.mp4" aria-label="The house that opens up, a 10-second film with sound"></video><figcaption>A new AI session made this house by reading only the kit. It looks like an illustrated scale model, not a photo.</figcaption></figure>
+<div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">Three priced proposals for the same living room</h4></div>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>“This is a photo of the living room. The window wall measures [10.5 ft]. Put together three versions: [R$2,000], [R$8,000], and [R$25,000]. Use only prices from pages you opened today, with the link. If there’s no link, write ‘to be researched.’”</p></div><div><h5>You get</h5><p>Three images, the floor plan with measurements, and a table of items, prices, and stores.</p></div><div><h5>If it goes wrong</h5><p>Total over budget or a price with no link? Have it redo just that version.</p></div></li>
+</ol>
+<div class="quiz"><h4>Check that it’s clear</h4>
+<p>The AI delivered a beautiful house floor plan, with all the measurements. What should Rui do with it?</p>
+<div class="ops"><button type="button" data-q="ok|Right. It organizes the idea; a professional is the one responsible for the construction.">Take it to an architect to talk it over</button><button type="button" data-q="A floor plan made by AI isn’t fit to build from.">Hand it to the builder to get started</button><button type="button" data-q="Nice-looking measurements can be wrong too.">Buy materials from its list</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Digging deeper</h4>
+<details><summary>What about the floor plan with thousands of pieces?</summary><p>@Solvaix showed a four-bedroom house with 13,747 objects drawn with code. According to the pages reporting the case, it took about 4 hours and would cost close to US$25 at API prices (pay-per-use billing). We only found these numbers on other pages. It’s a concept study: it needs an architect and an engineer.</p></details>
+<details><summary>What rule helps the AI furnish a room better?</summary><p>A rule you can check. Example: “no chairs facing the wall, a clear walkway of 28 inches.” You can’t check “make it pretty.”</p></details>
+<details><summary>Was the 3D showroom made with Opus 5.6?</summary><p>No. The apartment’s code is signed by Opus 5.5, the previous version.</p></details>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> it’s trying on clothes in front of the mirror instead of reading the tag.</p>
+<p class="guarde"><span>Remember this</span> One real measurement is worth more than ten adjectives in the prompt.</p>
+</article>
+
+<article class="parte" id="parte-3" aria-labelledby="p3h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p3h">How do you turn public data into something people understand?</h3>
+<p class="resposta">Combine <b>an open source and a question</b> from everyday people. Someone built New York with 1,012 real buildings and, underneath, the subway and a water tunnel from 1917. Someone also put transit in the Netherlands on a live 3D map. The data was already there.</p>
+</div><figure><img alt="Subway station attached to a block of earth floating in midair" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"><figcaption>New York off the ground. Video by <a href="https://x.com/0x_kern/status/2135423634864779333" target="_blank" rel="noopener">@0x_kern</a></figcaption></figure></div>
+<div class="lab">
+<h4>The bus vanished from the map. What should the dashboard show?</h4>
+<div class="ops" data-grupo role="group" aria-label="Data status"><button type="button" data-ver="vivo">The data just arrived</button><button type="button" data-ver="est">The position is calculated</button><button type="button" data-ver="caiu">The source stopped</button></div>
+<div aria-live="polite">
+<div class="cx painel" data-caso="vivo"><p class="placa"><b>Line 12</b><span>at Central Square</span><i>14:07</i></p><h5>Place and time of the data</h5><p>With the time on screen, people know whether they can trust it.</p></div>
+<div class="cx painel" data-caso="est"><p class="placa est"><b>Line 12</b><span>near Central Square</span><i>estimated</i></p><h5>The word “estimated”</h5><p>On the Netherlands map, the train's position is estimated. People who miss the bus because of the dashboard won't come back.</p></div>
+<div class="cx painel" data-caso="caiu"><p class="placa nao"><b>Line 12</b><span>no data</span><i>since 14:07</i></p><h5>A warning, never old data</h5><p>Showing the last location as if it were current is the worst mistake: it looks right.</p></div>
+</div>
+<p class="mini">Line and time made up for this example.</p>
+</div>
+<div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">A map of your city with open data</h4></div>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>“I want to see [the buses] in [city] on a 3D map. First, find public sources and show me the address, the license, how often it updates, and whether it requires signing up. Wait for me to choose.”</p></div><div><h5>What you see</h5><p>A short list of sources, with what each one allows.</p></div><div><h5>If it goes wrong</h5><p>Your city doesn't publish it? Change the question: rain, road work, schools. Don't let the AI make up data.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“Build the page with source [2]. Show the time of the latest data. If the source goes down, say so.”</p></div><div><h5>What you see</h5><p>The map, with the source written on screen.</p></div><div><h5>If it goes wrong</h5><p>Compare three points with the official website. They don't match? Ask the AI to find the cause before making it pretty.</p></div></li>
+</ol>
+<div class="quiz"><h4>Check that it's clear</h4>
+<p>Léo wants a dashboard with their store's sales. What is the first test?</p>
+<div class="ops"><button type="button" data-q="Color doesn't show whether the math is right.">See if the colors match</button><button type="button" data-q="Fast and wrong is still wrong.">See if it opens fast</button><button type="button" data-q="ok|Right. If the total doesn't match, the rest of the dashboard is misleading too.">See if the total matches the register</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Dig deeper</h4>
+<details><summary>Can you do it with the whole planet?</summary><p>There is an open source project, gods-eye-view, that puts flights and other data on the globe. We found no proof that it was made with Opus 5.6. Start smaller: one neighborhood, one question.</p></details>
+<details><summary>What about the free financial terminal?</summary><p>@DefiWimar showed a market dashboard made in 13 hours, by their account, to replace a service they say costs more than US$30,000 a year. No one has checked the dashboard's data. Don't use it for investing. The good idea is a different one: a dashboard for your business, with your numbers.</p></details>
+<details><summary>Does an open map require credit?</summary><p>Yes. OpenStreetMap, for example, requires its name on screen. Write down the source of every piece of data.</p></details>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> it's the sign at the bus stop. It's only useful if it shows the right time.</p>
+<p class="guarde"><span>Remember this</span> An honest dashboard shows the time of the data and warns you when it's missing.</p>
+</article>
+
+<article class="parte" id="parte-4" aria-labelledby="p4h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p4h">How do you get value from papers and videos nobody opens?</h3>
+<p class="resposta">Ask the AI to <b>read, measure and show where it got things</b>. Someone tracked an astronaut's jump frame by frame and got 1.75, close to the Moon's gravity (1.62; on Earth it is 9.8). Another person put their saved travel videos on a map.</p>
+</div><figure><img alt="Chart with height and time of two jumps and the value 1.75" height="505" loading="lazy" src="../assets/parte-4.jpg" width="900"><figcaption>The math of the jump on the Moon. Video by <a href="https://x.com/rektbutwiser/status/2135841197877023219" target="_blank" rel="noopener">@rektbutwiser</a></figcaption></figure></div>
+<div class="lab">
+<h4>Change the door size and see the jump height</h4>
+<p class="mut">In the video, the door in the background takes up 300 points on the screen. The person's hips rise 60.</p>
+<div class="ops" data-grupo role="group" aria-label="Door size"><button type="button" data-ver="210">2.10 m door</button><button type="button" data-ver="240">2.40 m door</button><button type="button" data-ver="sem">I don't know the size</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="210"><p class="gr">42 cm jump</p><p>Each point is worth 0.7 cm. 60 × 0.7 = 42.</p></div>
+<div class="cx" data-caso="240"><p class="gr">48 cm jump</p><p>Same video, different door: 6 cm more. The AI got the math right; the measurement is what changed.</p></div>
+<div class="cx" data-caso="sem"><p class="gr">A 60-point jump. That's it.</p><p>Without something of known size, there are no centimeters. If the AI gives a number, it guessed.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">An old letter read line by line</h4></div>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>“This is a photo of [a certificate from 1902]. Transcribe it line by line, with the original spelling. Mark doubtful words with [?] and don't fill in what has faded away.”</p></div><div><h5>What appears</h5><p>The text, with the doubts marked.</p></div><div><h5>If it goes wrong</h5><p>No doubts at all on old paper is a bad sign. Ask for two readings of the hard words.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“Now make a table with name, date, place and the line you got it from.”</p></div><div><h5>What appears</h5><p>A table you can check against the photo.</p></div><div><h5>If it goes wrong</h5><p>A name without a source line comes off the table.</p></div></li>
+</ol>
+<div class="quiz"><h4>Check that it's clear</h4>
+<p>The AI found Ana's grandmother's last name in an old record. What comes first?</p>
+<div class="ops"><button type="button" data-q="The same last name doesn't prove you're related.">Tell the whole family</button><button type="button" data-q="ok|Right. The photo and an expert are worth more than the AI's certainty.">Find the line in the photo and show it to someone who knows</button><button type="button" data-q="The second answer may repeat the same mistake.">Ask the AI if it is sure</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Going deeper</h4>
+<details><summary>How do I turn my saved videos into a map?</summary><p>Gather the links in a list. Ask for the place, the neighborhood and what each video recommends. An uncertain place gets marked “check” and stays off the map. @MakiHacks did this with Singapore, with a day-by-day plan.</p></details>
+<details><summary>What about the last name on the 1385 parchment?</summary><p>The document exists: it is the one that paved the way for the union between Poland and Lithuania. We could not confirm the story of the family said to have found its name there.</p></details>
+<details><summary>UFO or balloon?</summary><p>A video went around in which Claude says the object looks like a balloon. We did not find the source. The good use is to ask for calculations and hypotheses, with what would rule out each one, not a hunch.</p></details>
+<details><summary>Does it work for a car crash?</summary><p>@edgecase411 rebuilt a crash in 3D from the car's camera, to see it from other angles. It helps explain what happened. It is not a forensic analysis: what the camera did not see is guesswork.</p></details>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> it's the student who shows their work. The answer alone gets no credit.</p>
+<p class="guarde"><span>Remember this</span> Every answer points to the line or frame it came from.</p>
+</article>
+
+<article class="parte" id="parte-5" aria-labelledby="p5h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p5h">What's been going around that isn't quite right?</h3>
+<p class="resposta">Some cases involve another AI, others are guesswork and one is a joke. <b>AI can't spot a lie from someone's face.</b> But video of your hands typing really can reveal the text: be careful with passwords.</p>
+</div><figure><img alt="Hands type on an empty table and the screen shows the text" height="505" loading="lazy" src="../assets/parte-5.jpg" width="900"><figcaption>Text read from the hands alone; accuracy wasn't measured. Video by <a href="https://x.com/mukuarchives/status/2135226955347943509" target="_blank" rel="noopener">@mukuarchives</a></figcaption></figure></div>
+<div class="lab">
+<h4>Tap the claim you heard</h4>
+<div class="ops" data-grupo role="group" aria-label="Claim going around"><button type="button" data-ver="rosto">“AI knows if you're lying”</button><button type="button" data-ver="papel">“Claude rebuilt shredded paper”</button><button type="button" data-ver="teto">“It recovered a Pompeii ceiling”</button><button type="button" data-ver="oscar">“It read doubt on an Oscar actor's face”</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="rosto"><h5>False</h5><p>The Neil Armstrong video is a joke. A review of more than a thousand studies concluded that the face doesn't reliably show emotion.</p></div>
+<div class="cx" data-caso="papel"><h5>It happened, with another AI</h5><p>It was GPT-6.3 Astra. The lesson still applies: shredding into strips no longer protects secrets. Use a very fine cut.</p></div>
+<div class="cx" data-caso="teto"><h5>Partly</h5><p>There were 255 fragments, about 37% of the painting. What's missing between them is guesswork, not discovery.</p></div>
+<div class="cx" data-caso="oscar"><h5>Unconfirmed</h5><p>We couldn't find who did it. And the “confidence” score would have the same problem: a face isn't proof.</p></div>
+</div>
+</div>
+<!-- SEM-FAZER: parte para entender o que não usar; não há tarefa a executar -->
+<div class="quiz"><h4>Check that it's clear</h4>
+<p>A company offers a program that says, based on interview video, who is lying. What does Carla answer?</p>
+<div class="ops"><button type="button" data-q="Even a little weight can still cost someone the job.">“I'll use it, but give it little weight in the decision.”</button><button type="button" data-q="The advertised accuracy doesn't change what the studies show.">“I'll use it if accuracy is above 90%.”</button><button type="button" data-q="ok|Right. There's no reliable basis, and the person could be harmed.">“I won't use it to judge people.”</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Dig deeper</h4>
+<details><summary>What does the law say?</summary><p>In the European Union, using AI to recognize the emotions of employees or students is <a href="https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/" target="_blank" rel="noopener">banned</a>, with medical and safety exceptions. The review of studies is by <a href="https://doi.org/10.1177/1529100619832930" target="_blank" rel="noopener">Barrett and colleagues, 2019</a>.</p></details>
+<details><summary>What can be studied in a recording of me?</summary><p>Pace, pauses, repeated words and where you look. These are things that can be counted, and you can check them in the video yourself.</p></details>
+<details><summary>Is the skateboarding game all Claude's work?</summary><p>No. Claude made the rules, physics and tricks. The look came from other generators, according to Higgsfield itself, which made the game.</p></details>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> it's the horoscope. It's right now and then, and nobody should hire based on it.</p>
+<p class="guarde"><span>Remember this</span> Always ask: who made it, with which AI and who checked it?</p>
+</article>
+
+<div class="lado"><h3>The 5 paths side by side</h3>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Path</th><th>You bring</th><th>You get</th><th>Watch out</th></tr></thead><tbody>
+<tr><th>1 · Video from code</th><td data-c="You bring">one sentence describing the scene</td><td data-c="You get">a 5- to 15-second film, with sound</td><td data-c="Watch out">approve three frames first</td></tr>
+<tr><th>2 · Proposal and showcase</th><td data-c="You bring">photo, measurements, and prices</td><td data-c="You get">three versions or a 3D room</td><td data-c="Watch out">floor plan is not for construction</td></tr>
+<tr><th>3 · Map and dashboard</th><td data-c="You bring">a question and an open source</td><td data-c="You get">a page with a map or numbers</td><td data-c="Watch out">show when the data is from</td></tr>
+<tr><th>4 · Still paper and video</th><td data-c="You bring">sharp photo, video, or links</td><td data-c="You get">text, table, measurement, or map</td><td data-c="Watch out">require the source line</td></tr>
+<tr><th>5 · What doesn't add up</th><td data-c="You bring">your doubt</td><td data-c="You get">what is fact and what isn't</td><td data-c="Watch out">don't judge people by their face</td></tr>
+</tbody></table></div></div>
+</div></section>
+
+<section id="ideias"><div class="wrap">
+<p class="kicker">The ideas</p>
+<h2>What people have made, and what's left for you</h2>
+<p class="sub">These examples are other people's work, with names and links. <b>Verified:</b> we found the author's post, website, or code. <b>Partly:</b> some details appear only on other pages. <b>Unconfirmed:</b> we couldn't find the source; the idea still stands.</p>
+<div class="vitrine">
+<figure><img alt="View from inside the car in the race made with code" height="360" loading="lazy" src="../assets/caso-corrida.jpg" width="640"><figcaption>Race · @alexalbert__</figcaption></figure>
+<figure><img alt="Squirrel paws on moss and leaves" height="360" loading="lazy" src="../assets/caso-esquilo.jpg" width="640"><figcaption>Squirrel · @DanielZambrini</figcaption></figure>
+<figure><img alt="Black hole drawn in chalk" height="360" loading="lazy" src="../assets/caso-singularidade.jpg" width="640"><figcaption>Singularity · @Avenoxai</figcaption></figure>
+<figure><img alt="Skateboarding game on a street" height="360" loading="lazy" src="../assets/caso-skate.jpg" width="640"><figcaption>Skateboarding · @higgsfield_ai</figcaption></figure>
+<figure><img alt="Orange octopus inside a shell on a table" height="360" loading="lazy" src="../assets/caso-polvo.jpg" width="640"><figcaption>Octopus · @dfeinition</figcaption></figure>
+<figure><img alt="3D floor plan of a house" height="360" loading="lazy" src="../assets/caso-planta.jpg" width="640"><figcaption>Floor plan · @Solvaix</figcaption></figure>
+</div>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>What they made</th><th>Status</th><th>What you can do</th></tr></thead><tbody>
+<tr><th>1. A race in the rain, made entirely with code from one prompt</th><td data-c="Status">Verified · <a href="https://x.com/alexalbert__/status/2135115179168072052" target="_blank" rel="noopener">@alexalbert__</a></td><td data-c="What you can do">a video intro or product ad with no filming (<a href="#parte-1">path 1</a>)</td></tr>
+<tr><th>2. A 3-minute film about the singularity</th><td data-c="Status">Verified, open source · <a href="https://github.com/avenoxai/tebesir" target="_blank" rel="noopener">@Avenoxai</a></td><td data-c="What you can do">a class or talk in the form of a film (<a href="#parte-1">path 1</a>)</td></tr>
+<tr><th>3. A squirrel's life through its own eyes: 30 seconds, 2,479 lines of code</th><td data-c="Status">Verified, open source · <a href="https://github.com/Zambrini/squirrel-view-opus-5-6" target="_blank" rel="noopener">@DanielZambrini</a></td><td data-c="What you can do">tell a story through the eyes of a person or an object (<a href="#parte-1">path 1</a>)</td></tr>
+<tr><th>4. A skateboarding game in the browser</th><td data-c="Status">Verified; the visuals came from other generators · <a href="https://x.com/higgsfield_ai/status/2136478641848463818" target="_blank" rel="noopener">@higgsfield_ai</a></td><td data-c="What you can do">a short game for a brand, event, or school</td></tr>
+<tr><th>5. A surfing game in about an hour</th><td data-c="Status">Author unconfirmed</td><td data-c="What you can do">a one-key game to promote a place</td></tr>
+<tr><th>6. The same room for US$500, US$5,000, and US$50,000</th><td data-c="Status">Partly · <a href="https://www.evalcases.com/cases/opus-5-6-same-room-three-budgets" target="_blank" rel="noopener">@mika_systems</a></td><td data-c="What you can do">a proposal with three price levels (<a href="#parte-2">path 2</a>)</td></tr>
+<tr><th>7. A 3D apartment with price tags on the furniture</th><td data-c="Status">Partly; made with Opus 5.5 · <a href="https://github.com/davidfromkansas/playground/pull/38" target="_blank" rel="noopener">@davidfromkansas</a></td><td data-c="What you can do">a showcase for a thrift store, property, or inventory (<a href="#parte-2">path 2</a>)</td></tr>
+<tr><th>8. A house floor plan with 13,747 objects</th><td data-c="Status">Partly · <a href="https://x.com/Solvaix/status/2135464430284464411" target="_blank" rel="noopener">@Solvaix</a></td><td data-c="What you can do">bring your architect a well-organized idea; it's not for construction (<a href="#parte-2">path 2</a>)</td></tr>
+<tr><th>9. A desk octopus that hides when someone gets close</th><td data-c="Status">Verified; assembled by hand · <a href="https://x.com/dfeinition/status/2135100077215461639" target="_blank" rel="noopener">@dfeinition</a></td><td data-c="What you can do">a custom giveaway or holder made on a 3D printer</td></tr>
+<tr><th>10. Underground New York, with 1,012 real buildings and a water tunnel from 1917</th><td data-c="Status">Verified · <a href="https://x.com/0x_kern/status/2135423634864779333" target="_blank" rel="noopener">@0x_kern</a></td><td data-c="What you can do">show your neighborhood, a construction project, or a new subdivision (<a href="#parte-3">path 3</a>)</td></tr>
+<tr><th>11. Live 3D view of public transit in the Netherlands</th><td data-c="Status">Verified; train positions are estimated · <a href="https://ovnl.app/" target="_blank" rel="noopener">ovnl.app</a></td><td data-c="What you can do">a dashboard with your city's public data (<a href="#parte-3">path 3</a>)</td></tr>
+<tr><th>12. A free financial terminal, built in 13 hours, according to the author</th><td data-c="Status">Partly · <a href="https://x.com/DefiWimar/status/2135735197907980598" target="_blank" rel="noopener">@DefiWimar</a></td><td data-c="What you can do">a dashboard for your business; don't use it for investing (<a href="#parte-3">path 3</a>)</td></tr>
+<tr><th>13. Gravity measured from the Apollo 16 jump: 1.75</th><td data-c="Status">Partly · <a href="https://x.com/rektbutwiser/status/2135841197877023219" target="_blank" rel="noopener">@rektbutwiser</a></td><td data-c="What you can do">measure movement in sports, a class, or a machine (<a href="#parte-4">path 4</a>)</td></tr>
+<tr><th>14. A car crash recreated in 3D, seen from several angles</th><td data-c="Status">Partly · <a href="https://x.com/edgecase411/status/2135558627201282236" target="_blank" rel="noopener">@edgecase411</a></td><td data-c="What you can do">explain an accident or a process; it's not a forensic analysis (<a href="#parte-4">path 4</a>)</td></tr>
+<tr><th>15. Saved videos turned into a travel map</th><td data-c="Status">Partly · <a href="https://x.com/MakiHacks/status/2135495604272861442" target="_blank" rel="noopener">@MakiHacks</a></td><td data-c="What you can do">an itinerary, neighborhood guide, or customer map (<a href="#parte-4">path 4</a>)</td></tr>
+<tr><th>16. A last name on a parchment from 1385</th><td data-c="Status">Unconfirmed</td><td data-c="What you can do">read old family letters and certificates (<a href="#parte-4">path 4</a>)</td></tr>
+<tr><th>17. UFO or balloon</th><td data-c="Status">Unconfirmed</td><td data-c="What you can do">ask for calculations and possible explanations, not a guess (<a href="#parte-4">path 4</a>)</td></tr>
+<tr><th>18. A Pompeii ceiling pieced back together: 255 fragments</th><td data-c="Status">Verified; the missing parts are guesswork · <a href="https://roman-empire.net/discoveries/pompeii-ceiling-ai-reconstruction-opus" target="_blank" rel="noopener">@deedydas</a></td><td data-c="What you can do">piece together a torn photo, pottery, or document</td></tr>
+<tr><th>19. Typing without a keyboard</th><td data-c="Status">Verified; accuracy not measured · <a href="https://x.com/mukuarchives/status/2135226955347943509" target="_blank" rel="noopener">@mukuarchives</a></td><td data-c="What you can do">use gestures as commands; and be careful with passwords (<a href="#parte-5">path 5</a>)</td></tr>
+<tr><th>20. An analysis of the Oscar envelope scene</th><td data-c="Status">Unconfirmed</td><td data-c="What you can do">study the pacing and pauses in your own recording (<a href="#parte-5">path 5</a>)</td></tr>
+<tr><th>21. A reading of Neil Armstrong's face</th><td data-c="Status">It's a joke video · <a href="https://x.com/arc_courier/status/2135644426525433947" target="_blank" rel="noopener">@arc_courier</a></td><td data-c="What you can do">nothing: AI can't detect lies from a face (<a href="#parte-5">path 5</a>)</td></tr>
+<tr><th>Bonus. Shredded paper pieced back together</th><td data-c="Status">Verified; done with GPT-6.3 Astra · <a href="https://fortune.com/2026/12/18/openai-astra-shredded-documents-avengers-doomsday-ai-backlash/" target="_blank" rel="noopener">Thijs Simonian</a></td><td data-c="What you can do">switch from a strip-cut shredder to a very fine-cut one (<a href="#parte-5">path 5</a>)</td></tr>
+</tbody></table></div>
+<p class="moral">The pattern repeats: the person brought their own material and clear criteria. The AI did the long work.</p>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Important questions</p>
+<h2>Two questions before you start</h2>
+<div class="bloco questao">
+<img class="q-foto" alt="Clock wheel with a motion trail" height="500" loading="lazy" src="../assets/questao-1.jpg" width="1000">
+<h3 class="q-tit"><span>1</span>Do I need to code or have a powerful computer?</h3>
+<p class="sub">Code, no. The AI writes it. The computer only matters for the video.</p>
+<div class="duas">
+<div class="bloco"><h3>What we measured</h3><p>With a graphics card, the 12-second clock took 1 min 55 s to render. The 10-second house took 3 min 23 s.</p></div>
+<div class="bloco"><h3>If yours is basic</h3><p>It works without a graphics card, just much more slowly. Approve everything as a small draft, and let the final version render while you do something else.</p></div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> a small oven bakes the same cake. It just takes longer.</p>
+</div>
+<div class="bloco questao">
+<img class="q-foto" alt="Movie clapperboard next to a glass cube with gears" height="500" loading="lazy" src="../assets/questao-2.jpg" width="1000">
+<h3 class="q-tit"><span>2</span>Can I do the same thing these people did?</h3>
+<p class="sub">The idea, yes. Their work, only under the license they gave.</p>
+<div class="duas">
+<div class="bloco"><h3>You can</h3><p>Use the idea with your own topic. The squirrel and the singularity are open source, under the MIT license: you can use and change them, as long as you keep the author credit.</p></div>
+<div class="bloco"><h3>You can't</h3><p>Post someone's video as your own, use another company's brand, or put a real person's face in a scene that never happened.</p></div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> anyone can open a pizza place. No one can use the neighbor's sign.</p>
+</div>
+</div></section>
+
+<section id="custos"><div class="wrap">
+<p class="kicker">How much it costs</p>
+<h2>What is free and what uses AI</h2>
+<p class="sub">The guide and the kit are free. The video is drawn on your computer, with no per-video charge, but chatting with the AI uses up the limit of your Claude or ChatGPT subscription. Check the price on the official website.</p>
+<div class="tres-c">
+<div class="bloco"><h3>🧠 AI by subscription</h3><p class="mut">It writes the code, looks at the frames and fixes them. It uses the usage limit that already comes with your plan.</p></div>
+<div class="bloco"><h3>⚙️ Program on your machine</h3><p class="mut">It draws the frames, makes the sound, puts the video together and checks it. It uses no AI.</p></div>
+<div class="bloco"><h3>🔌 Separate paid service</h3><p class="mut">The kit uses none. Only the mixed path, with an AI video generator, may charge you.</p></div>
+</div>
+<table class="tabela">
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where you switch models</th></tr>
+<tr><td>Choose the idea and approve the sample</td><td data-c="Who does it">🙋 You</td><td data-c="What it uses">nothing</td><td data-c="Where you switch models">uses no model</td></tr>
+<tr><td>Write and fix the scene, the page or the dashboard</td><td data-c="Who does it">🧠 Claude Code or Codex</td><td data-c="What it uses">your plan's limit</td><td data-c="Where you switch models">in the open chat: the model you picked there is the one used</td></tr>
+<tr><td>Draw the video and make the sound</td><td data-c="Who does it">⚙️ The kit's program</td><td data-c="What it uses">computer time</td><td data-c="Where you switch models">uses no model</td></tr>
+<tr><td>Check the finished video</td><td data-c="Who does it">⚙️ The kit's program</td><td data-c="What it uses">nothing</td><td data-c="Where you switch models">uses no model</td></tr>
+</table>
+<p class="sub">What saves the most of your limit is approving three simple frames before asking for the final polish.</p>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you install</p>
+<h2>What you need, and what the kit doesn't promise</h2>
+<div class="duas">
+<div class="bloco">
+<h3>You need</h3>
+<ul class="lista sim">
+<li><div><strong>Claude Code or Codex.</strong><span>These are AIs that work with files and run programs on your computer, with your permission.</span></div></li>
+<li><div><strong>A computer, for the video.</strong><span>With three free programs: Node, Chrome, and ffmpeg. The AI checks for them and helps you install them.</span></div></li>
+<li><div><strong>Something of your own.</strong><span>A photo, measurements, a list, a video, or a sentence that describes the scene.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>The kit doesn't promise</h3>
+<ul class="lista">
+<li><div><strong>Realistic people.</strong><span>Faces, bodies, water, and fabric are not the strong points of video made with code.</span></div></li>
+<li><div><strong>A movie from a single prompt.</strong><span>It takes several rounds. Our house still looks like a scale model.</span></div></li>
+<li><div><strong>That everything is tested.</strong><span>We tested the video path, on Linux. We haven't tested Mac, Windows, or the prompts for the other paths yet.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<p class="kicker">What's in the kit</p>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you turn your idea into a video, page, or dashboard made with AI. You get everything on the list below, free and in a single folder.</p>
+<div class="duas">
+<div class="bloco"><h3>To choose and ask</h3><ul class="lista sim">
+<li><div><strong><a href="https://github.com/inematds/video-codecc56/blob/main/IDEIAS.md" target="_blank" rel="noopener">The ideas</a> (in Portuguese)</strong><span>the case, the source, the opportunity, and where to start.</span></div></li>
+<li><div><strong><a href="https://github.com/inematds/video-codecc56/blob/main/PEDIDOS.md" target="_blank" rel="noopener">Ready-made prompts</a> (in Portuguese)</strong><span>ten texts to copy, from a 3D storefront to a dashboard for your business.</span></div></li>
+<li><div><strong><a href="https://github.com/inematds/video-codecc56/blob/main/MANUAL.md" target="_blank" rel="noopener">Code video manual</a> (in Portuguese)</strong><span>the ladder, the method, the full prompt, and eight scene recipes.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>To build</h3><ul class="lista sim">
+<li><div><strong>Studio</strong><span>the movie lens, the program that draws the video, and the one that checks it.</span></div></li>
+<li><div><strong>Inside the clock</strong><span>the test scene, with all six steps to compare.</span></div></li>
+<li><div><strong>The house that opens up</strong><span>the scene a new AI session made by reading only the kit.</span></div></li>
+<li><div><strong><a href="https://github.com/inematds/video-codecc56/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Playbook</a></strong><span>from an empty folder to your first checked video.</span></div></li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Get the kit</p>
+<h2>To get started, paste this prompt into your AI</h2>
+<ol class="tres">
+<li><p>Open Claude Code or Codex in a folder of your own.</p></li>
+<li><p>Paste the prompt. The AI reads the kit, explains what you can do, and asks one thing at a time.</p></li>
+<li><p>Choose <a href="#jeitos">one of the five paths</a>, approve the sample, and keep going.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>The text is for the AI. You only need to copy it.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+</div>
+<pre id="pedidoTxt">I want to create something with the kit https://github.com/inematds/video-codecc56.
+Read the README, IDEIAS.md, PEDIDOS.md, and MANUAL.md, and explain to me in plain language what I can do and what the kit doesn't promise.
+Then ask me, one thing at a time: what I want to create, what material I already have, and who it is for.
+Before installing any program, tell me which one it is and what it's for, and wait for my yes.
+If it's a video, follow MANUAL.md: show me three frames (beginning, middle, and end) and wait for my yes before raising the quality.
+If it's not a video, use the closest prompt in PEDIDOS.md and show me a sample before doing the rest.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Just want to understand, without installing?</h3><p class="mut">Climb <a href="#parte-1">the clock ladder</a> here on the page and read <a href="#ideias">the ideas</a>.</p></div>
+<div class="bloco"><h3>Where to download?</h3><p class="mut">There's no installer: it's a folder of files. The repository is <a href="https://github.com/inematds/video-codecc56" target="_blank" rel="noopener">github.com/inematds/video-codecc56</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/inematds/video-codecc56/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/video-codecc56/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Watch the project on video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<h2>The same scene, on the first and last step</h2>
+<figure class="filme"><video controls loop muted playsinline preload="metadata" width="1280" height="720" poster="/video-codecc56/guia/assets/degrau-1-e-6-capa.jpg" src="../assets/degrau-1-e-6.mp4" aria-label="The clock at step 1, on the left, and at step 6, on the right"></video><figcaption>On the left, just the shapes. On the right, with light, detail, lens, motion, and finishing touches.</figcaption></figure>
+<div class="numeros">
+<div class="numero"><b>64</b><span>drawings per frame, on average, become one frame of the film.</span></div>
+<div class="numero"><b>1 min 55 s</b><span>to draw the 12-second clock in high definition.</span></div>
+<div class="numero"><b>3 min 23 s</b><span>to draw the 10-second house, also in high definition.</span></div>
+<div class="numero"><b>10 of 22</b><span>cases checked against the author's post, site, or code. The others have a caveat in the table.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Measured on December 30, 2026, on Linux with an NVIDIA GB10 chip and the graphics card turned on. This is only the drawing time; the chat with the AI doesn't count.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Questions before you start</h2>
+<div class="faq">
+<details><summary>Does it only work with Claude Opus 5.6?</summary><p>No. The kit was written with it, and you can also paste the prompt into Codex. With another model, the result changes. That's why the sample comes first.</p></details>
+<details><summary>Can I use the video in my business?</summary><p>The kit's code has an MIT license: you can use it and change it, as long as you include the license notice. What you create with your own material is your responsibility, including other people's brands and images.</p></details>
+<details><summary>Can it make vertical video for phones?</summary><p>Yes. But horizontal and vertical are two different scenes: the camera moves to another spot. Ask for both formats starting with the draft.</p></details>
+<details><summary>How many rounds until it looks good?</summary><p>It depends on the scene. The manual goes up one step per round, and there are six. If three tries don't fix the same flaw, simplify the scene.</p></details>
+<details><summary>Do my files go to the internet?</summary><p>Whatever you show the AI is sent to its service, just like in any chat. The video is drawn on your computer. Don't send someone else's document without permission.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>What scene would you make if you didn't have to film it?</h2>
+<p>The Cinema em Código kit is free at inema.club, right on the web.</p>
+<div class="cta"><a class="btn" href="#comecar">Copy the prompt and start</a></div>
+<p class="tresv"><a href="#jeitos">The 5 paths</a> <span>·</span> <a href="https://github.com/inematds/video-codecc56/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Build from scratch (playbook)</a> <span>·</span> <a href="https://github.com/inematds/video-codecc56" target="_blank" rel="noopener">The kit on GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Cinema em Código · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/video-codecc56" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay", "proximo": "Next: ", "voltar": "Back: ", "pegar": "Get the kit", "ainda": "Not quite. "};
+(function(){
+  var K='video-codecc56-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+/* Formato 2.1: uma parte aberta por vez, desenho por casos e pergunta. Serve para qualquer número de partes. Textos em T. */
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var partes=$$('.parte'), tri=$('.trilha'), links=tri?$$('a',tri):[];
+  var nome=function(i){return links[i]?links[i].textContent.replace(/^\d+\.\s*/,''):''};
+  document.documentElement.classList.add('js');
+  var topo=tri||partes[0], anc=document.createElement('div');
+  if(topo){ anc.className='ancora'; topo.parentNode.insertBefore(anc,topo); }
+  function abre(n,rola){
+    if(partes.length<2) return;
+    partes.forEach(function(p,i){ if(i+1===n) p.removeAttribute('hidden'); else p.setAttribute('hidden','onbeforematch' in document.body?'until-found':''); });
+    links.forEach(function(a,i){ if(i+1===n){a.setAttribute('aria-current','step');a.classList.add('visto')} else a.removeAttribute('aria-current'); });
+    var at=links[n-1]; if(at) tri.scrollLeft=at.offsetLeft-tri.offsetLeft-(tri.clientWidth-at.offsetWidth)/2;   /* muitas partes no celular: a ativa fica à vista */
+    if(rola){ anc.scrollIntoView(); var h=$('.p-tit',partes[n-1]); if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})} }
+  }
+  partes.forEach(function(p,i){
+    var d=document.createElement('div'); d.className='passa';
+    function bt(h,t,c){var a=document.createElement('a');a.className=c;a.href=h;a.textContent=t;d.appendChild(a)}
+    if(i<partes.length-1) bt('#parte-'+(i+2),T.proximo+nome(i+1),'btn'); else if($('#comecar')) bt('#comecar',T.pegar,'btn');
+    if(i) bt('#parte-'+i,T.voltar+nome(i-1),'btn ghost');
+    p.appendChild(d); p.addEventListener('beforematch',function(){abre(i+1)});
+  });
+  function daUrl(rola){ var m=/^#parte-(\d+)$/.exec(location.hash); if(m&&partes[m[1]-1]) abre(+m[1],rola); }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#parte-"]'); if(!a||!$(a.getAttribute('href'))) return;
+    e.preventDefault(); var h=a.getAttribute('href'); if(location.hash!==h) history.pushState(null,'',h);
+    daUrl(true);
+    if(partes.length<2) $(h).scrollIntoView();
+    if(a.classList.contains('ir')){ var f=$(h+' .faca-cab'); if(f) f.scrollIntoView(); }
+  });
+  addEventListener('popstate',function(){daUrl(true)}); addEventListener('hashchange',function(){daUrl(true)});
+  abre(1); daUrl(true);
+
+  /* desenho: a escolha de cada grupo forma o caso ("a" ou "a+b") */
+  $$('.lab').forEach(function(L){
+    var gs=$$('[data-grupo]',L); if(!gs.length) return;
+    function pinta(){ var k=gs.map(function(g){var b=$('[aria-pressed=true]',g);return b?b.dataset.ver:''}).join('+');
+      $$('[data-caso]',L).forEach(function(c){ if(c.dataset.caso===k) c.removeAttribute('hidden'); else c.setAttribute('hidden','') }); }
+    gs.forEach(function(g){ var bs=$$('[data-ver]',g);
+      bs.forEach(function(b,i){ b.setAttribute('aria-pressed',i===0); b.addEventListener('click',function(){ bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)}); pinta(); }); }); });
+    pinta();
+  });
+
+  $$('.quiz').forEach(function(q){ var bs=$$('[data-q]',q); bs.forEach(function(b){ b.addEventListener('click',function(){
+    bs.forEach(function(x){delete x.dataset.r}); var t=b.dataset.q, ok=t.indexOf('ok|')===0;
+    b.dataset.r=ok?'certo':'errado'; $('.dito',q).textContent=ok?t.slice(3):T.ainda+t; }) }) });
+})();
+</script>
+</body>
+</html>

@@ -29,7 +29,7 @@ Os casos são de outras pessoas, com link. **Conferido** quer dizer que achamos 
 
 ## Sobre ler mentira no rosto
 
-Uma revisão de mais de mil estudos concluiu que o movimento do rosto não indica emoção de forma confiável ([Barrett e colegas, 2019](https://psych.wisc.edu/news/emotion-detection-applications-built-on-outdated-science-report-warns/)). Na União Europeia, reconhecer emoção de funcionário ou aluno com IA é [proibido](https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/), salvo exceções médicas e de segurança. Não use isso para contratar, vender ou acusar.
+Uma revisão de mais de mil estudos concluiu que o movimento do rosto não indica emoção de forma confiável ([Barrett e colegas, 2019](https://doi.org/10.1177/1529100619832930)). Na União Europeia, reconhecer emoção de funcionário ou aluno com IA é [proibido](https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/), salvo exceções médicas e de segurança. Não use isso para contratar, vender ou acusar.
 
 ## As cinco oportunidades mais fortes
 

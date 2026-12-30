@@ -1,10 +1,18 @@
-# 🎬 Cine en Código
+# 🎬 Cinema em Código
+
+[![Cinema em Código](guia/assets/banner-es.jpg)](https://inematds.github.io/video-codecc56/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## Qué es
 
-**Cine en Código** es un kit gratis para quienes vieron los videos hechos con Claude Opus 5.6 y quieren hacer el suyo. Trae 21 ideas que ya se hicieron realidad, con la fuente de cada una, diez pedidos listos para copiar y un manual que lleva un video hecho con código desde el "parece un juguete" hasta un aspecto de cine. No usa cámara, fotos ni generadores de video con IA: la IA escribe el código y tu computadora dibuja cada fotograma. Necesitas Claude Code o Codex.
+**Cinema em Código** es un kit gratis para quienes vieron los videos hechos con Claude Opus 5.6 y quieren hacer el suyo. Trae 21 ideas que ya se hicieron realidad, con la fuente de cada una, diez pedidos listos para copiar y un manual que lleva un video hecho con código desde el "parece un juguete" hasta un aspecto de cine. No usa cámara, fotos ni generadores de video con IA: la IA escribe el código y tu computadora dibuja cada fotograma. Necesitas Claude Code o Codex.
+
+> `MANUAL.md`, `IDEIAS.md` y `PEDIDOS.md` están en portugués. Tu IA puede leerlos y responderte en español.
+
+## 📖 Guía de uso
+
+Mira la escalera de seis peldaños, los cinco caminos y las ideas con su fuente: **https://inematds.github.io/video-codecc56/guia/es/**
 
 ## Pídeselo a tu IA
 
@@ -33,13 +41,14 @@ Este kit sirve para que conviertas una idea tuya en un video, una página o un p
 - **[Estudio](estudio/)**: la lente de cine (`lente.js`), el renderizador (`render.mjs`) y el verificador de video (`conferir.py`).
 - **[El reloj por dentro](filmes/relogio)**: la escena de prueba, con los seis peldaños para comparar.
 - **[La casa que se abre](filmes/casa)**: la prueba del manual, hecha por una sesión nueva de la IA que solo leyó este kit.
+- **[Playbook](PLAYBOOK.es.md)**: de la carpeta vacía al primer video revisado, con cada archivo y cada prueba.
 
 ## Tres vistas
 
 | Vista | Dónde | Para qué |
 |---|---|---|
-| **Roadmap** | la guía | entender las ideas y elegir la tuya |
-| **Playbook** | [MANUAL.md](MANUAL.md) | hacer el video desde cero hasta el acabado |
+| **Roadmap** | [guía](https://inematds.github.io/video-codecc56/guia/es/) | entender las ideas y elegir la tuya |
+| **Playbook** | [PLAYBOOK.es.md](PLAYBOOK.es.md) | pasar de la carpeta vacía al primer video revisado; [MANUAL.md](MANUAL.md) se ocupa de la belleza |
 | **Kit** | este repositorio | los archivos que ya funcionan |
 
 ## Instalación técnica

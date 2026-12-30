@@ -1,10 +1,18 @@
 # Cinema em Código
 
+[![Cinema em Código](guia/assets/banner-en.jpg)](https://inematds.github.io/video-codecc56/guia/en/)
+
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## What it is
 
 **Cinema em Código** is a free kit for people who've seen the videos made with Claude Opus 5.6 and want to make their own. It includes 21 ideas that have already been built, with the source for each one, ten ready-to-copy prompts, and a manual that takes a code-made video from "looks like a toy" to a cinematic look. It doesn't use a camera, photos, or an AI video generator: the AI writes the code and your computer draws each frame. You need Claude Code or Codex.
+
+> `MANUAL.md`, `IDEIAS.md` and `PEDIDOS.md` are in Portuguese. Your AI can read them and answer in English.
+
+## 📖 User guide
+
+See the six-step ladder, the five paths and the ideas with their sources: **https://inematds.github.io/video-codecc56/guia/en/**
 
 ## Ask your AI
 
@@ -19,7 +27,7 @@ If it's a video, follow MANUAL.md: show me three frames (beginning, middle and e
 
 **Where to download it?** There's no installer. It's a folder of files: **https://github.com/inematds/video-codecc56**
 
-## What it costs
+## How much it costs
 
 The guide and the kit are free. The video is drawn on your computer, with no charge per video. Chatting with the AI uses up your Claude or ChatGPT subscription limit; check the price on the official website.
 
@@ -33,13 +41,14 @@ This kit helps you turn an idea of yours into a video, page, or dashboard made w
 - **[Studio](estudio/)**: the cinema lens (`lente.js`), the renderer (`render.mjs`), and the video checker (`conferir.py`).
 - **[Inside the clock](filmes/relogio)**: the proof scene, with all six steps to compare.
 - **[The House That Opens](filmes/casa)**: the manual's test, run by a fresh AI session that had only read this kit.
+- **[Playbook](PLAYBOOK.en.md)**: from an empty folder to your first checked video, with every file and every test.
 
 ## Three views
 
 | View | Where | What it's for |
 |---|---|---|
-| **Roadmap** | the guide | understanding the ideas and choosing yours |
-| **Playbook** | [MANUAL.md](MANUAL.md) | making the video from scratch to the final polish |
+| **Roadmap** | [guide](https://inematds.github.io/video-codecc56/guia/en/) | understanding the ideas and choosing yours |
+| **Playbook** | [PLAYBOOK.en.md](PLAYBOOK.en.md) | going from an empty folder to your first checked video; [MANUAL.md](MANUAL.md) takes care of the look |
 | **Kit** | this repository | the files that already work |
 
 ## Technical setup
