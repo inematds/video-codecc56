@@ -1,0 +1,8 @@
+<!doctype html><html lang="pt-br"><meta charset="utf-8"><title>A casa que se abre</title>
+<style>html,body{margin:0;background:#0c0c10;height:100%}canvas{display:block;max-width:100vw;max-height:100vh;margin:auto}</style>
+<canvas id="tela"></canvas>
+<script>window.onerror=(m)=>console.error(m);</script>
+<script type="module">
+window.FILME={pronto:null,tela:document.getElementById('tela')};
+window.FILME.pronto=import('./motor.js').then(()=>window.FILME.pronto);
+</script></html>

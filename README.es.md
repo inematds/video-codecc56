@@ -32,6 +32,7 @@ Este kit sirve para que conviertas una idea tuya en un video, una página o un p
 - **[Manual de video con código](MANUAL.md)**: la escalera de seis peldaños, el método en nueve pasos, el pedido completo y ocho recetas de escena.
 - **[Estudio](estudio/)**: la lente de cine (`lente.js`), el renderizador (`render.mjs`) y el verificador de video (`conferir.py`).
 - **[El reloj por dentro](filmes/relogio)**: la escena de prueba, con los seis peldaños para comparar.
+- **[La casa que se abre](filmes/casa)**: la prueba del manual, hecha por una sesión nueva de la IA que solo leyó este kit.
 
 ## Tres vistas
 

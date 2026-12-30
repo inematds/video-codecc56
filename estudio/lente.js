@@ -33,7 +33,7 @@ export class Lente {
     // revelação: brilho, cor de cinema (AgX simplificado), vinheta, grão
     this.mFinal = tela2d(`
       uniform sampler2D m, b; uniform float exposicao, brilho, vinheta, grao, semente, cinema; varying vec2 u;
-      float h(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
+      float h(vec2 p){ vec3 q = fract(vec3(gl_FragCoord.xyx + semente*vec3(17.13,31.71,17.13))*0.1031); q += dot(q, q.yzx+33.33); return fract((q.x+q.y)*q.z); }  // sorteio por pixel, sem trama em fundo liso
       vec3 agx(vec3 v){
         mat3 a = mat3(0.842479062253094,0.0423282422610123,0.0423756549057051, 0.0784335999999992,0.878468636469772,0.0784336, 0.0792237451477643,0.0791661274605434,0.879142973793104);
         v = a*v; v = clamp(log2(max(v,1e-10)), -12.47393, 4.026069); v = (v + 12.47393)/16.5;

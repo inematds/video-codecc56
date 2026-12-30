@@ -32,6 +32,7 @@ This kit helps you turn an idea of yours into a video, page, or dashboard made w
 - **[Code video manual](MANUAL.md)**: the six-step ladder, the nine-step method, the full prompt, and eight scene recipes.
 - **[Studio](estudio/)**: the cinema lens (`lente.js`), the renderer (`render.mjs`), and the video checker (`conferir.py`).
 - **[Inside the clock](filmes/relogio)**: the proof scene, with all six steps to compare.
+- **[The House That Opens](filmes/casa)**: the manual's test, run by a fresh AI session that had only read this kit.
 
 ## Three views
 

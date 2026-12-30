@@ -2,7 +2,7 @@
 
 Este manual leva um pedido comum ("faz um vídeo em código") até uma cena com luz, lente, movimento e som de cinema. Você conversa com a IA; ela escreve o código; o computador desenha cada quadro. Não entra foto, banco de imagens nem gerador de vídeo por IA.
 
-A prova está no próprio kit: o relógio de `filmes/relogio` foi feito assim. A mesma cena aparece nos seis degraus, para você ver o que cada um acrescenta.
+A prova está no próprio kit. O relógio de `filmes/relogio` foi feito assim, e a mesma cena aparece nos seis degraus, para você ver o que cada um acrescenta. Depois testamos o manual: uma sessão nova da IA, sem ajuda nossa, leu só este kit e fez a casa que se abre de `filmes/casa`. O que ela sentiu falta já está escrito aqui.
 
 ## 1. Por que o primeiro resultado parece "de computador"
 
@@ -21,6 +21,8 @@ A saída é subir uma escada, um degrau por vez, olhando o quadro em cada um.
 
 **Regra de ouro:** não suba com o degrau de baixo torto. Lente bonita não salva enquadramento ruim.
 
+**Brilho se acerta no fim.** A curva de cinema só entra no degrau 6 e escurece a cena. Na casa, a exposição foi de 1,25 para 3,0. Não corrija o brilho nos degraus de baixo.
+
 ## 2. O truque central: um quadro é a média de muitos
 
 Câmera de verdade deixa a luz entrar por uma lente larga durante um tempo. Código comum desenha um instante, visto por um furo de alfinete. O arquivo `estudio/lente.js` resolve isso com uma ideia só: desenhar o mesmo quadro 64 vezes, mexendo um pouquinho em quatro coisas, e tirar a média.
@@ -34,17 +36,19 @@ Câmera de verdade deixa a luz entrar por uma lente larga durante um tempo. Cód
 
 Rascunho usa 8 desenhos por quadro. O final usa 64. Se o rastro sair "picado", como um leque de linhas, faltam desenhos.
 
+**Sombra de canto.** Interior sem sombra nos cantos parece falso. Acrescente uma luz fraca, com sombra, e sorteie a direção dela no céu a cada desenho. A média vira penumbra de verdade. Está feito em `filmes/casa/motor.js`, na função `luz`.
+
 ## 3. O método, em nove passos
 
-Os dois filmes abertos que estudamos (veja a seção 9) seguem estes mesmos princípios.
+Os dois filmes abertos que estudamos (veja a seção 10) seguem estes mesmos princípios.
 
 1. **Uma frase e um quadro.** Escreva o que acontece e qual imagem a pessoa vai lembrar. Se não cabe numa frase, são dois vídeos.
 2. **O tempo num arquivo só.** Planos, cortes, foco e batidas ficam em `historia.json`. Imagem e som leem dali. Mudar o ritmo é mudar um número.
 3. **Tudo sai de `t`.** A função `desenhar(t)` recebe o segundo e desenha aquele segundo, sem depender do quadro anterior. Sorteio só com semente fixa. Por isso dá para refazer um quadro solto.
 4. **O movimento antes da beleza.** Calcule a trajetória da câmera e das peças e veja em formas simples. Só depois vista a cena.
-5. **Três quadros antes do filme.** Começo, meio e fim, em tamanho pequeno. É aqui que você decide, quando mudar ainda é barato.
+5. **Três quadros antes do filme.** Começo, meio e fim, em tamanho pequeno. É aqui que você decide, quando mudar ainda é barato. Use uma pasta `--saida` por rodada: cada render limpa os quadros da pasta anterior.
 6. **Suba a escada.** Um degrau por rodada. Peça à IA para abrir a imagem e dizer o que está errado antes de seguir.
-7. **O som da mesma conta.** Se a roda anda aos 2,4 s, o tique nasce aos 2,4 s. Nada de encaixar o som depois.
+7. **O som da mesma conta.** Se a roda anda aos 2,4 s, o tique nasce aos 2,4 s. Nada de encaixar o som depois. Para ouvir sem desenhar o vídeo: `node estudio/render.mjs filmes/relogio --so-som`.
 8. **Conferência automática.** `python3 estudio/conferir.py video.mp4` procura quadro preto, imagem parada, branco estourado e volume fora do padrão, e monta uma folha de quadros.
 9. **Olho de fora.** Peça a uma sessão nova da IA, sem o histórico, que veja a folha e aponte os três piores problemas. Quem fez já se acostumou com o defeito.
 
@@ -73,7 +77,26 @@ Regras:
 
 Para trabalho longo, sem você por perto, acrescente: *"Não pergunte nada. Trabalhe até cumprir as cinco regras. Se três tentativas seguidas não melhorarem o mesmo defeito, pare e me conte."*
 
-## 5. Pedidos curtos que mudam muito
+## 5. O que todo filme do kit precisa ter
+
+Esta parte é para a IA. Um filme é uma pasta em `filmes/` com `index.html`, `motor.js` e `historia.json`. A página cria um objeto e o renderizador conversa só com ele:
+
+```js
+window.FILME = { largura, altura, fps, duracao, tela, pronto, desenhar(t), som() }
+```
+
+| Parte | O que é |
+|---|---|
+| `tela` | o canvas onde o quadro aparece |
+| `pronto` | promessa que termina quando a cena está montada |
+| `desenhar(t)` | desenha o segundo `t`, sem depender do quadro anterior |
+| `som()` | opcional; devolve `{ taxa, esq, dir }`, com as amostras de cada lado entre -1 e 1 |
+
+O motor lê do endereço da página: `l` e `a` (tamanho), `degrau`, `amostras` e `historia`. O caminho mais curto é copiar `filmes/relogio` e trocar a cena.
+
+**Deitado e em pé são duas cenas.** No em pé, defina outra distância de câmera e mais espaço entre as peças. Confira os dois formatos desde o rascunho.
+
+## 6. Pedidos curtos que mudam muito
 
 | Se está assim | Peça isto |
 |---|---|
@@ -86,20 +109,20 @@ Para trabalho longo, sem você por perto, acrescente: *"Não pergunte nada. Trab
 | parece vazio | "Ponha algo desfocado bem perto da câmera, na borda do quadro." |
 | ficou lento de fazer | "Rascunho em 1280 por 720 com 8 amostras. Só o final em tamanho cheio." |
 
-## 6. Oito receitas de cena
+## 7. Oito receitas de cena
 
 Troque o assunto e use o pedido da seção 4.
 
 1. **Produto em macro:** a câmera passeia a centímetros da peça; o foco anda da borda ao centro. *Luz:* faixa comprida que corre pelo metal.
 2. **Máquina por dentro:** corte de um motor, relógio ou cafeteira funcionando. *Som:* cada peça tem o seu.
-3. **Casa que se abre:** telhado, andares e móveis se separam no ar e voltam. *Câmera:* giro lento de maquete.
+3. **Casa que se abre:** telhado, andares e móveis se separam no ar e voltam. *Câmera:* giro lento de maquete. *Segredo:* corte as paredes na altura do peitoril da janela; a metade de cima sobe com o andar de cima, senão a parede esconde os móveis. Pronta em `filmes/casa`.
 4. **Cidade de noite:** blocos simples, janelas com semente fixa, neblina. *Segredo:* a neblina esconde o que falta.
 5. **Olhos de um bicho:** câmera baixa, lente aberta, folhas borradas na frente. *Som:* passos presos ao chão.
 6. **Chuva e reflexo:** chão molhado, luz atrás dos pingos. *Segredo:* a luz vem de trás, senão a chuva some.
 7. **Dado que vira lugar:** números viram prédios, luzes ou caminhos. *Regra:* a fonte do dado aparece na tela.
 8. **Do micro ao enorme:** começa num detalhe e se afasta até mostrar o todo. *Segredo:* um só movimento, sem corte.
 
-## 7. Qual ferramenta usar
+## 8. Qual ferramenta usar
 
 | Você quer | Use |
 |---|---|
@@ -113,15 +136,17 @@ Troque o assunto e use o pedido da seção 4.
 
 **Caminho misto.** Dá para dirigir em código e entregar o quadro inicial e o final a um gerador de vídeo por IA. Você ganha realismo e perde controle: letras, contagens e formas podem mudar. Esses geradores costumam cobrar; confira antes.
 
-## 8. Erros que cometemos fazendo o relógio
+## 9. Erros que cometemos
 
 - **Rubi que não aparecia.** A pedra estava enterrada na ponte. Quadro de perto em cada peça pequena.
 - **Eixo grosso parado no ar.** Forma certa, tamanho errado. Conferir proporção no degrau 1.
 - **Ponte branca, estourada.** Luz forte demais em metal claro. Menos luz e mais exposição resolveram.
 - **Rastro picado no balanço.** 24 amostras eram poucas; 64 bastaram.
+- **Grão com desenho de tecido.** O sorteio do grão repetia e formava uma trama no fundo escuro. Já corrigido em `estudio/lente.js`.
 - **Beleza no lugar errado.** A luz mais forte caiu numa chapa lisa. Ela tem de cair no assunto.
+- **Claraboia laranja, na casa.** Ficou chapada e disputa a atenção com a porta amarela. Deixamos assim para você ver: uma cor de destaque por cena.
 
-## 9. De onde veio o método
+## 10. De onde veio o método
 
 Lemos o código de dois filmes que o público viu nas redes e que os autores publicaram com licença aberta (MIT):
 
@@ -130,7 +155,7 @@ Lemos o código de dois filmes que o público viu nas redes e que os autores pub
 
 Não copiamos código deles. O estúdio deste kit foi escrito do zero, sobre o three.js.
 
-## 10. O que este caminho não faz
+## 11. O que este caminho não faz
 
 - Rosto e corpo humano realistas.
 - Água, pano e cabelo com física de verdade.

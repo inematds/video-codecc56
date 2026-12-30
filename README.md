@@ -32,6 +32,7 @@ Este kit serve para você transformar uma ideia sua em vídeo, página ou painel
 - **[Manual de vídeo em código](MANUAL.md)**: a escada de seis degraus, o método em nove passos, o pedido completo e oito receitas de cena.
 - **[Estúdio](estudio/)**: a lente de cinema (`lente.js`), o renderizador (`render.mjs`) e o conferidor de vídeo (`conferir.py`).
 - **[O relógio por dentro](filmes/relogio)**: a cena de prova, com os seis degraus para comparar.
+- **[A casa que se abre](filmes/casa)**: o teste do manual, feito por uma sessão nova da IA que só leu este kit.
 
 ## Três visões
 

@@ -4,12 +4,13 @@
 // Precisa de: Node 22+, Chrome ou Chromium instalado, ffmpeg.
 //
 // Uso:
-//   node ferramentas/render.mjs exemplos/fundo-pintado
-//   node ferramentas/render.mjs exemplos/fundo-pintado --historia historia-2.json
-//   node ferramentas/render.mjs exemplos/cena-3d --quadros 1,5,9        (só 3 quadros soltos, sem vídeo)
-//   node ferramentas/render.mjs exemplos/marionete --largura 640 --altura 360 --fim 1
+//   node estudio/render.mjs filmes/relogio --gpu
+//   node estudio/render.mjs filmes/relogio --gpu --quadros 1,6,11 --amostras 8   (só 3 quadros soltos, sem vídeo)
+//   node estudio/render.mjs filmes/casa --gpu --largura 1080 --altura 1920 --saida saida/casa-em-pe
+//   node estudio/render.mjs filmes/casa --so-som                                 (só o som.wav, em segundos)
 //
 // O motor expõe na página:  window.FILME = { largura, altura, fps, duracao, tela, pronto, desenhar(t), som() }
+// e lê do endereço: l, a (tamanho), degrau, amostras e historia. O contrato está na seção 5 do MANUAL.md.
 // O tempo NÃO vem do relógio: este script chama desenhar(t) para cada quadro, com t = quadro / fps.
 
 import fs from 'node:fs';
@@ -25,7 +26,7 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const AJUDA = `render.mjs — motor (HTML + JS) vira MP4, quadro a quadro. Usa a placa de vídeo com --gpu.
 
-  node ferramentas/render.mjs <pasta do motor> [opções]
+  node estudio/render.mjs <pasta do motor> [opções]
 
   --historia ARQ      arquivo de história dentro da pasta (padrão: historia.json)
   --saida DIR         onde gravar (padrão: saida/<motor>[-<historia>])
@@ -42,6 +43,7 @@ const AJUDA = `render.mjs — motor (HTML + JS) vira MP4, quadro a quadro. Usa a
   --degrau N          degrau da escada de qualidade, de 1 a 6 (filmes que têm essa opção)
   --amostras N        desenhos por quadro (rascunho: 8; final: 48 ou mais)
   --sem-som           vídeo mudo
+  --so-som            grava só o som.wav, sem desenhar o vídeo
   --apagar-quadros    apaga os PNG depois de montar o MP4
   --ajuda             mostra este texto
 
@@ -50,7 +52,7 @@ Navegador: usa a variável CHROME_PATH, ou procura Chrome/Chromium instalado.`;
 // ---------- opções ----------
 function lerOpcoes(args) {
   const o = { _: [] };
-  const semValor = new Set(['gpu', 'sem-som', 'apagar-quadros', 'ajuda', 'help']);
+  const semValor = new Set(['gpu', 'sem-som', 'so-som', 'apagar-quadros', 'ajuda', 'help']);
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     if (!a.startsWith('--')) { o._.push(a); continue; }
@@ -286,8 +288,8 @@ export async function renderizar(opc) {
   const sufixo = historia === 'historia.json' ? '' : '-' + path.basename(historia, '.json');
   const saida = path.resolve(opc.saida || path.join(RAIZ, 'saida', nome + sufixo));
   const pastaQuadros = path.join(saida, 'quadros');
-  await fsp.rm(pastaQuadros, { recursive: true, force: true });
-  await fsp.mkdir(pastaQuadros, { recursive: true });
+  if (opc['so-som']) await fsp.mkdir(saida, { recursive: true });
+  else { await fsp.rm(pastaQuadros, { recursive: true, force: true }); await fsp.mkdir(pastaQuadros, { recursive: true }); }
 
   const binario = acharNavegador();
   const { srv, porta } = await subirServidor();
@@ -315,6 +317,30 @@ export async function renderizar(opc) {
     const fps = Number(opc.fps) || info.fps;
     const inicio = Number(opc.inicio) || 0;
     const fim = Math.min(opc.fim !== undefined ? Number(opc.fim) : info.duracao, info.duracao);
+
+    const fazSom = async () => {
+      const s = await paginas[0].avalia(`(() => {
+        const s = window.FILME.som(); const taxa = s.taxa || 44100;
+        const a = Math.floor(${inicio} * taxa), b = Math.min(s.esq.length, Math.floor(${fim} * taxa));
+        const n = Math.max(0, b - a); const pcm = new Int16Array(n * 2);
+        for (let i = 0; i < n; i++) {
+          const e = Math.max(-1, Math.min(1, s.esq[a + i])), d = Math.max(-1, Math.min(1, s.dir[a + i]));
+          pcm[2 * i] = Math.round(e * 32767); pcm[2 * i + 1] = Math.round(d * 32767);
+        }
+        const bytes = new Uint8Array(pcm.buffer); let txt = '';
+        for (let i = 0; i < bytes.length; i += 32768) txt += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
+        return { taxa, b64: btoa(txt) };
+      })()`);
+      const wav = wavDeBase64Pcm(s.b64, s.taxa, 2);
+      return wav;
+    };
+    if (opc['so-som']) {
+      if (!info.temSom) throw new Error('Este filme não tem som().');
+      const arq = path.join(saida, 'som.wav');
+      await fsp.writeFile(arq, await fazSom());
+      await fechaTudo();
+      return { saida, soSom: arq };
+    }
 
     // 2) lista de quadros: [{n, t}]
     let lista;
@@ -364,19 +390,7 @@ export async function renderizar(opc) {
     // 4) som: o motor calcula as amostras em código; aqui só vira arquivo WAV
     let arqSom = null, hashSom = null;
     if (info.temSom && !opc['sem-som']) {
-      const s = await paginas[0].avalia(`(() => {
-        const s = window.FILME.som(); const taxa = s.taxa || 44100;
-        const a = Math.floor(${inicio} * taxa), b = Math.min(s.esq.length, Math.floor(${fim} * taxa));
-        const n = Math.max(0, b - a); const pcm = new Int16Array(n * 2);
-        for (let i = 0; i < n; i++) {
-          const e = Math.max(-1, Math.min(1, s.esq[a + i])), d = Math.max(-1, Math.min(1, s.dir[a + i]));
-          pcm[2 * i] = Math.round(e * 32767); pcm[2 * i + 1] = Math.round(d * 32767);
-        }
-        const bytes = new Uint8Array(pcm.buffer); let txt = '';
-        for (let i = 0; i < bytes.length; i += 32768) txt += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
-        return { taxa, b64: btoa(txt) };
-      })()`);
-      const wav = wavDeBase64Pcm(s.b64, s.taxa, 2);
+      const wav = await fazSom();
       arqSom = path.join(saida, 'som.wav');
       await fsp.writeFile(arqSom, wav);
       hashSom = crypto.createHash('sha256').update(wav).digest('hex');
@@ -441,7 +455,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (o.ajuda || o.help || !o._.length) { console.log(AJUDA); process.exit(o._.length ? 0 : (o.ajuda || o.help ? 0 : 2)); }
     if (typeof WebSocket === 'undefined') throw new Error('Este script precisa do Node 22 ou mais novo (você tem ' + process.version + ').');
     const r = await renderizar({ ...o, pasta: o._[0] });
-    if (r.soltos) { console.log('Quadros soltos:'); for (const s of r.soltos) console.log('  ' + s); }
+    if (r.soSom) console.log('Som: ' + r.soSom);
+    else if (r.soltos) { console.log('Quadros soltos:'); for (const s of r.soltos) console.log('  ' + s); }
     else {
       const m = r.medida;
       console.log(`Pronto: ${r.mp4}`);
