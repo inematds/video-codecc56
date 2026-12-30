@@ -1,0 +1,79 @@
+# Cinema em Código
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
+## What it is
+
+**Cinema em Código** is a free kit for people who've seen the videos made with Claude Opus 5.6 and want to make their own. It includes 21 ideas that have already been built, with the source for each one, ten ready-to-copy prompts, and a manual that takes a code-made video from "looks like a toy" to a cinematic look. It doesn't use a camera, photos, or an AI video generator: the AI writes the code and your computer draws each frame. You need Claude Code or Codex.
+
+## Ask your AI
+
+Open Claude Code or Codex in one of your folders and paste:
+
+```text
+I want to create something with the kit https://github.com/inematds/video-codecc56.
+Read the README, IDEIAS.md and MANUAL.md and explain to me in plain language what I can do with it and what the kit doesn't promise.
+Then ask me, one thing at a time: what I want to create, what material I already have, and who it's for.
+If it's a video, follow MANUAL.md: show me three frames (beginning, middle and end) and wait for my OK before raising the quality.
+```
+
+**Where to download it?** There's no installer. It's a folder of files: **https://github.com/inematds/video-codecc56**
+
+## What it costs
+
+The guide and the kit are free. The video is drawn on your computer, with no charge per video. Chatting with the AI uses up your Claude or ChatGPT subscription limit; check the price on the official website.
+
+## What's in the kit
+
+This kit helps you turn an idea of yours into a video, page, or dashboard made with AI. For that, you get:
+
+- **[21 ideas](IDEIAS.md)**: what people made, what was checked at the source, the opportunity for you, and where to start.
+- **[Ready-made prompts](PEDIDOS.md)**: ten texts to copy, from a 3D showcase to a dashboard for your business.
+- **[Code video manual](MANUAL.md)**: the six-step ladder, the nine-step method, the full prompt, and eight scene recipes.
+- **[Studio](estudio/)**: the cinema lens (`lente.js`), the renderer (`render.mjs`), and the video checker (`conferir.py`).
+- **[Inside the clock](filmes/relogio)**: the proof scene, with all six steps to compare.
+
+## Three views
+
+| View | Where | What it's for |
+|---|---|---|
+| **Roadmap** | the guide | understanding the ideas and choosing yours |
+| **Playbook** | [MANUAL.md](MANUAL.md) | making the video from scratch to the final polish |
+| **Kit** | this repository | the files that already work |
+
+## Technical setup
+
+You need Node 22 or newer, Chrome or Chromium, and ffmpeg. The checker uses Python 3. There are no packages to install: three.js is already included in `vendor/`.
+
+```bash
+git clone https://github.com/inematds/video-codecc56.git
+cd video-codecc56
+# três quadros de rascunho
+node estudio/render.mjs filmes/relogio --gpu --quadros 1,6,11 --largura 1280 --altura 720 --amostras 8
+# filme completo, deitado e em pé
+node estudio/render.mjs filmes/relogio --gpu
+node estudio/render.mjs filmes/relogio --gpu --largura 1080 --altura 1920 --saida saida/em-pe
+# um degrau da escada (1 a 6)
+node estudio/render.mjs filmes/relogio --gpu --degrau 1 --inicio 8 --fim 10 --sem-som --saida saida/degrau-1
+# conferência
+python3 estudio/conferir.py saida/relogio/relogio.mp4 --folha saida/relogio/folha.jpg
+```
+
+If you don't have a graphics card, remove `--gpu`. It runs on the CPU, much more slowly. We tested it on Linux, with an NVIDIA GB10 chip; we haven't tested it on Mac or Windows yet.
+
+## The process, from start to finish
+
+1. 🧠 **Choose the idea** in `IDEIAS.md` and gather your material.
+2. 🧠 **Write the prompt**: section 4 of `MANUAL.md` for video, `PEDIDOS.md` for everything else.
+3. 🤖 **Three draft frames**: `node estudio/render.mjs filmes/<nome> --gpu --quadros 1,6,11 --amostras 8`
+4. 🧠 **Approve or correct** the three frames.
+5. 🤖 **Climb the ladder**, one step per round, opening the image each time.
+6. ⚙️ **Final render**: `node estudio/render.mjs filmes/<nome> --gpu`
+7. ⚙️ **Check it**: `python3 estudio/conferir.py saida/<nome>/<nome>.mp4 --folha saida/<nome>/folha.jpg`
+8. 🧠 **Look at it on your phone** and publish.
+
+## Credits
+
+The 21 examples are by other people; each person's name and link are in [IDEIAS.md](IDEIAS.md). The code in this kit was written by Claude Opus 5.6. three.js has its own license in [vendor/three/LICENSE](vendor/three/LICENSE).
+
+[MIT](LICENSE) license. Made by [INEMA.CLUB](https://inema.club).
