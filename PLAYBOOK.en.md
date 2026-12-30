@@ -175,6 +175,8 @@ window.FILME = { largura: L, altura: A, fps: H.fps, duracao: H.duracao, tela, pr
 node estudio/render.mjs filmes/anel --gpu --quadros 0,2,3.9 --largura 1280 --altura 720 --amostras 8 --saida saida/anel-rascunho
 ```
 
+Without a graphics card, remove `--gpu` here too.
+
 🧠 Open all three. Does the whole ring fit? Does the gem show? If not, fix the camera before talking about light.
 
 **Check:** `ls saida/anel-rascunho/quadros` → three PNG files.
@@ -186,6 +188,8 @@ node estudio/render.mjs filmes/anel --gpu --quadros 0,2,3.9 --largura 1280 --alt
 ```bash
 node estudio/render.mjs filmes/anel --gpu
 ```
+
+Without a graphics card, remove `--gpu` here too.
 
 **Check:** `ls saida/anel/anel.mp4` → the file exists.
 

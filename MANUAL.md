@@ -49,7 +49,7 @@ Os dois filmes abertos que estudamos (veja a seção 10) seguem estes mesmos pri
 5. **Três quadros antes do filme.** Começo, meio e fim, em tamanho pequeno. É aqui que você decide, quando mudar ainda é barato. Use uma pasta `--saida` por rodada: cada render limpa os quadros da pasta anterior.
 6. **Suba a escada.** Um degrau por rodada. Peça à IA para abrir a imagem e dizer o que está errado antes de seguir.
 7. **O som da mesma conta.** Se a roda anda aos 2,4 s, o tique nasce aos 2,4 s. Nada de encaixar o som depois. Para ouvir sem desenhar o vídeo: `node estudio/render.mjs filmes/relogio --so-som`.
-8. **Conferência automática.** `python3 estudio/conferir.py video.mp4` procura quadro preto, imagem parada, branco estourado e volume fora do padrão, e monta uma folha de quadros.
+8. **Conferência automática.** `python3 estudio/conferir.py video.mp4 --folha folha.jpg` procura quadro preto, imagem parada, branco estourado e volume fora do padrão, e grava em `folha.jpg` uma folha de quadros.
 9. **Olho de fora.** Peça a uma sessão nova da IA, sem o histórico, que veja a folha e aponte os três piores problemas. Quem fez já se acostumou com o defeito.
 
 ## 4. O pedido completo para copiar

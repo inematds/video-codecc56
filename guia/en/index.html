@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="guia-formato" content="2.1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cinema em Código: make your video with Claude Opus 5.6</title>
-<meta name="description" content="You've seen the videos made with Opus 5.6. Here you pick an idea, copy the prompt, and follow the guide so your code-made video looks like a movie.">
+<title>Cinema em Código: make your own video with Claude Opus 5.6</title>
+<meta name="description" content="You've seen the videos made with Opus 5.6. Here you pick the idea, copy the prompt, and follow the manual so your code video looks like a movie.">
 <meta property="og:title" content="You've seen those videos. Now make yours.">
-<meta property="og:description" content="Checked ideas, ready-made prompts, and the code video guide. Free at inema.club.">
+<meta property="og:description" content="Checked ideas, ready-made prompts, and the code video manual. Free at inema.club.">
 <meta property="og:image" content="https://inematds.github.io/video-codecc56/guia/assets/banner-en.jpg">
 <link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/video-codecc56/guia/">
 <link rel="alternate" hreflang="en" href="https://inematds.github.io/video-codecc56/guia/en/">
@@ -499,7 +499,8 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 .placa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:0 0 14px!important;max-width:none!important;padding:14px 16px;border-radius:10px;border:1px solid var(--ok);background:var(--okbg)}
 .placa b{font:800 1.15rem Sora,sans-serif}.placa i{margin-left:auto;font:700 1rem "JetBrains Mono",monospace}
 .placa.est{border-style:dashed;border-color:var(--amb)}.placa.nao{border-color:var(--bad);background:var(--badbg)}
-@media(max-width:680px){.vitrine{grid-template-columns:1fr 1fr;gap:12px}}
+.fundo .tabela.empilha th{white-space:normal}
+@media(max-width:680px){.trilha{position:static;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.vitrine{grid-template-columns:1fr 1fr;gap:12px}}
 </style>
 </head>
 <body>
@@ -512,7 +513,7 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
     <span class="sep" aria-hidden="true">-</span>
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
-  <nav class="menu" aria-label="Sections"><a href="#quem">Where to start</a><a href="#passos">How to do it</a><a href="#jeitos">5 paths</a><a href="#ideias">The ideas</a><a href="#custos">How much it costs</a><a href="#comecar">Get the kit</a></nav>
+  <nav class="menu" aria-label="Sections"><a href="#passos">How to do it</a><a href="#jeitos">5 paths</a><a href="#ideias">The ideas</a><a href="#custos">How much it costs</a><a href="#comecar">Get the kit</a></nav>
   <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
 </div></div>
 
@@ -541,6 +542,8 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 
 <main id="conteudo">
 
+
+
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">What this kit is for</p>
 <p class="frase"><strong>You want to make your own, not just watch other people's.</strong> This free kit gives you three things:</p>
@@ -552,6 +555,8 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 <p class="mut">A code video is a video nobody filmed: the AI writes the instructions for the scene, and your computer draws it frame by frame. No camera, photos, or AI video generator involved.</p>
 <p class="analogia"><b>Like in everyday life:</b> it's a cake recipe, not a photo of the cake. With the recipe, you can change the filling and bake it again. With the photo, you can only look.</p>
 </div></div></section>
+
+
 
 <section id="quem"><div class="wrap">
 <p class="kicker">Where to start</p>
@@ -565,6 +570,8 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 <a class="mp" href="#parte-5"><img alt="Shredded paper strips coming back together into sheets" height="507" loading="lazy" src="../assets/quem-5.jpg" width="760"><span class="mp-n">5 · What doesn't add up</span><b>“Can AI really do that?”</b><span class="mp-d">Lies written on a face, shredded paper, and other cases.</span></a>
 </div>
 </div></section>
+
+
 
 <section id="passos"><div class="wrap">
 <figure class="largo topo-sec"><img alt="Banner showing what the guide delivers" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
@@ -599,48 +606,52 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 </div>
 </div></section>
 
+
+
 <section id="jeitos"><div class="wrap">
 <p class="kicker">The 5 paths</p>
 <h2>What do you want to create first?</h2>
 <p class="sub">Open one path at a time. Each has something to play with, the prompt to copy, and a tip to avoid mistakes.</p>
 <nav class="trilha" aria-label="The 5 paths"><a href="#parte-1">1. Video made with code</a><a href="#parte-2">2. Proposal and showcase</a><a href="#parte-3">3. Map and dashboard</a><a href="#parte-4">4. Still paper and video</a><a href="#parte-5">5. What doesn't match</a></nav>
 
+
+
 <article class="parte" id="parte-1" aria-labelledby="p1h">
 <div class="p-topo"><div>
-<h3 class="p-tit" id="p1h">How does a video made with code get a movie look?</h3>
-<p class="resposta">By climbing <b>a six-step ladder</b>, one step at a time. If you just ask for “a 3D clock,” you get the right shapes with flat lighting. The things your eye learned from movies, like reflections, blur, and trails, only show up when you ask for them.</p>
-</div><figure><img alt="Two race cars in the rain, in a video made with code" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"><figcaption>A race made with code alone. Video by <a href="https://x.com/alexalbert__/status/2135115179168072052" target="_blank" rel="noopener">@alexalbert__</a></figcaption></figure></div>
+<h3 class="p-tit" id="p1h">How do you make a video built with code look like a movie?</h3>
+<p class="resposta">By climbing <b>a six-step ladder</b>, one step at a time. Ask for just “a 3D clock” and you get the right shapes with flat light. What your eye learned from movies, like reflections, blur and motion trails, only shows up when you ask for it.</p>
+</div><figure><img alt="Two race cars in the rain, in a video made with code" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"><figcaption>A race made entirely with code. Video by <a href="https://x.com/alexalbert__/status/2135115179168072052" target="_blank" rel="noopener">@alexalbert__</a></figcaption></figure></div>
 <div class="lab">
 <h4>Climb the ladder and watch the same scene change</h4>
 <div class="ops" data-grupo role="group" aria-label="Ladder step"><button type="button" data-ver="1">1. Shape</button><button type="button" data-ver="2">2. Light</button><button type="button" data-ver="3">3. Detail</button><button type="button" data-ver="4">4. Lens</button><button type="button" data-ver="5">5. Motion</button><button type="button" data-ver="6">6. Finish</button></div>
 <div aria-live="polite">
-<div class="cx deg" data-caso="1"><img alt="Clock at step 1: smooth shapes, no shadows" height="619" src="../assets/degrau-1.jpg" width="1100"><h5>Pieces in place, in plain color</h5><p>Check the proportions and framing.</p></div>
-<div class="cx deg" data-caso="2"><img alt="Clock at step 2: metal under studio lighting" height="619" loading="lazy" src="../assets/degrau-2.jpg" width="1100"><h5>Metal that reflects light boxes</h5><p>The bright spots are still blown out.</p></div>
-<div class="cx deg" data-caso="3"><img alt="Clock at step 3: scratches, texture, and shadows" height="619" loading="lazy" src="../assets/degrau-3.jpg" width="1100"><h5>Rounded edges, scratches, and shadows</h5><p>Up close, there’s still plenty to see.</p></div>
-<div class="cx deg" data-caso="4"><img alt="Clock at step 4: blurred background" height="619" loading="lazy" src="../assets/degrau-4.jpg" width="1100"><h5>One point in focus, the rest soft</h5><p>Your eye goes right to the subject.</p></div>
-<div class="cx deg" data-caso="5"><img alt="Clock at step 5: spinning parts that leave trails" height="619" loading="lazy" src="../assets/degrau-5.jpg" width="1100"><h5>Spinning things leave a trail</h5><p>Look at the wheel at the top.</p></div>
-<div class="cx deg" data-caso="6"><img alt="Clock at step 6: movie-style color and glow" height="619" loading="lazy" src="../assets/degrau-6.jpg" width="1100"><h5>Color, glow, and film grain</h5><p>The warm light settles down and the background gets darker.</p></div>
+<div class="cx deg" data-caso="1"><img alt="Clock at step 1: smooth shapes, no shadows" height="619" src="../assets/degrau-1.jpg" width="1100"><h5>Pieces in place, in plain color</h5><p>Check proportions and framing.</p></div>
+<div class="cx deg" data-caso="2"><img alt="Clock at step 2: metal under studio lighting" height="619" loading="lazy" src="../assets/degrau-2.jpg" width="1100"><h5>Metal that reflects softboxes</h5><p>The whites are still blown out.</p></div>
+<div class="cx deg" data-caso="3"><img alt="Clock at step 3: scratches, texture and shadows" height="619" loading="lazy" src="../assets/degrau-3.jpg" width="1100"><h5>Rounded edges, scratches and shadows</h5><p>Up close, there is still plenty to see.</p></div>
+<div class="cx deg" data-caso="4"><img alt="Clock at step 4: blurred background" height="619" loading="lazy" src="../assets/degrau-4.jpg" width="1100"><h5>One spot in focus, the rest soft</h5><p>Your eye goes straight to the subject.</p></div>
+<div class="cx deg" data-caso="5"><img alt="Clock at step 5: spinning parts with motion trails" height="619" loading="lazy" src="../assets/degrau-5.jpg" width="1100"><h5>Spinning parts leave a trail</h5><p>Look at the wheel at the top.</p></div>
+<div class="cx deg" data-caso="6"><img alt="Clock at step 6: movie-style color and glow" height="619" loading="lazy" src="../assets/degrau-6.jpg" width="1100"><h5>Color, glow and film grain</h5><p>The warm light calms down and the background gets darker.</p></div>
 </div>
 </div>
-<figure class="filme"><video controls playsinline preload="metadata" width="1280" height="720" poster="/video-codecc56/guia/assets/relogio-capa.jpg" src="../assets/relogio.mp4" aria-label="Inside the clock, a 12-second film with sound"></video><figcaption>The finished film, with sound. Both picture and sound came from this kit’s code.</figcaption></figure>
+<figure class="filme"><video controls playsinline preload="metadata" width="1280" height="720" poster="/video-codecc56/guia/assets/relogio-capa.jpg" src="../assets/relogio.mp4" aria-label="Inside the clock, a 12-second film with sound"></video><figcaption>The finished film, with sound. Picture and sound came from the code in this kit.</figcaption></figure>
 <div class="faca-cab"><p class="kicker">How to do it</p>
 <h4 class="faca-t">Your scene, approved in three frames</h4></div>
 <ol class="faz">
-<li><div><h5>You ask the AI</h5><p>“Use the Cinema em Código kit and follow the manual. The scene: [one sentence]. Show me three simple frames, beginning, middle, and end, and wait for my OK.”</p></div><div><h5>What you get</h5><p>Three rough images, like step 1. They’re supposed to look ugly.</p></div><div><h5>If it goes wrong</h5><p>Can’t tell what the subject is in the small image? Ask for different framing before you talk about lighting.</p></div></li>
-<li><div><h5>You ask the AI</h5><p>“Go up one step at a time. At each one, open the image, name the three worst flaws, and fix them.”</p></div><div><h5>What you get</h5><p>The same scene, better with each round.</p></div><div><h5>If it goes wrong</h5><p>Metal looks like plastic? “Add light boxes for it to reflect.”</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“Use the Cinema em Código kit and follow the manual. The scene: [one sentence]. Show me three simple frames, beginning, middle and end, and wait for my OK.”</p></div><div><h5>What you see</h5><p>Three rough images, like step 1. They are supposed to be ugly.</p></div><div><h5>If it goes wrong</h5><p>Can't recognize the subject in the small image? Ask for different framing before you talk about light.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“Climb one step at a time. At each one, open the image, name the three worst flaws and fix them.”</p></div><div><h5>What you see</h5><p>The same scene, better with each round.</p></div><div><h5>If it goes wrong</h5><p>Metal looks like plastic? “Add softboxes for it to reflect.”</p></div></li>
 </ol>
-<div class="quiz"><h4>Check that it’s clear</h4>
+<div class="quiz"><h4>Check that it makes sense</h4>
 <p>Bia got the three frames. The product came out small and cut off at the edge. What should Bia ask for now?</p>
-<div class="ops"><button type="button" data-q="Blur doesn’t fix framing.">A blurrier background</button><button type="button" data-q="ok|Correct. First the lower step, then the beauty.">Different framing, still without lighting</button><button type="button" data-q="That would mean paying to polish a badly framed scene.">The final video, to get a better look</button></div>
+<div class="ops"><button type="button" data-q="Blur doesn't fix framing.">A blurrier background, like in the movies</button><button type="button" data-q="ok|Right. First the lower step; then the beauty.">Different framing, still without lighting</button><button type="button" data-q="That would mean paying to finish a crooked scene.">The final video, to get a better look</button></div>
 <p class="dito" aria-live="polite"></p></div>
-<div class="fundo"><h4>Dig deeper</h4>
-<details><summary>What’s the trick behind the blur and the trails?</summary><p>The computer draws the same frame 64 times, slightly shifting the lens, the moment, and the light each time, and then averages them. Whatever is out of focus spreads out. Whatever moves fast turns into a trail. It’s what a camera does with light.</p></details>
-<details><summary>Why do it with code instead of a video generator?</summary><p>Because you can change just one thing. In the race, the car’s color is one line of code: change it and draw again, without touching anything else. The price is the work involved: realistic faces, bodies, water, and fabric aren’t this method’s strong suit.</p></details>
-<details><summary>Can you combine the two?</summary><p>Yes, by taking the mixed path. Claude becomes the director: it writes what you see first, where the camera goes, and how one scene leads into the next. Code creates the first and last frames, and an AI video generator connects the two with a realistic look. You lose some control: letters and shapes may change. These generators usually charge money, so check first. For a recurring character, start with a reference sheet showing it from the front, side, and back. A film about a crab has already been made this way.</p></details>
-<details><summary>How long is each scene?</summary><p>From 5 to 15 seconds. A longer film is a series of short scenes. Avenox’s 3-minute film about the singularity has the whole plan in a single file, with open code.</p></details>
+<div class="fundo"><h4>Going deeper</h4>
+<details><summary>What's the trick behind blur and motion trails?</summary><p>The computer draws the same frame 64 times, shifts the lens, the instant and the light a tiny bit each time, and takes the average. Whatever is out of focus spreads out. Whatever moves fast becomes a trail. It's what a camera does with light.</p></details>
+<details><summary>Why do it with code instead of a video generator?</summary><p>Because you can change just one thing. In the race, the car's color is one line of code: change it and render again, without touching anything else. The price is the work: realistic faces, bodies, water and fabric are not this method's strong suit.</p></details>
+<details><summary>Can you combine the two?</summary><p>Yes, by taking the mixed path. Claude becomes the director: it writes what you see first, where the camera goes and how one scene leads into the next. Code makes the first and last frames, and an AI video generator connects the two with a realistic look. You lose control: letters and shapes may change. These generators usually charge, so check first. For a recurring character, first make a reference sheet showing it from the front, side and back. A film about a crab has already been made this way.</p><div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>What changes</th><th>Code only</th><th>Code + generator</th></tr></thead><tbody><tr><th>Control</th><td data-c="Code only">exact color, text and shape</td><td data-c="Code + generator">the generator may change letters and shapes</td></tr><tr><th>Look</th><td data-c="Code only">scale model, product, machine</td><td data-c="Code + generator">closer to real footage</td></tr><tr><th>Example</th><td data-c="Code only">the house in this guide, which opens up floor by floor</td><td data-c="Code + generator">house closed at the start, open at the end; the generator makes the transition</td></tr><tr><th>Cost</th><td data-c="Code only">your subscription limit</td><td data-c="Code + generator">the limit and, usually, the generator's price</td></tr></tbody></table></div></details>
+<details><summary>How long is each scene?</summary><p>From 5 to 15 seconds. A longer film is a series of short scenes put together. Avenox's 3-minute film about the singularity keeps its whole plan in a single file, with open source code.</p></details>
 </div>
-<p class="analogia"><b>Like in everyday life:</b> it’s like painting a house. No one picks the picture for the wall before plastering it.</p>
-<p class="guarde"><span>Remember this</span> Three simple frames first. A nice lens won’t save a badly framed scene.</p>
+<p class="analogia"><b>Like in everyday life:</b> it's like painting a house. Nobody picks the picture for the wall before plastering it.</p>
+<p class="guarde"><span>Remember this</span> Three simple frames first. A nice lens won't save a crooked scene.</p>
 </article>
 
 <article class="parte" id="parte-2" aria-labelledby="p2h">
@@ -676,34 +687,36 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 <p class="guarde"><span>Remember this</span> One real measurement is worth more than ten adjectives in the prompt.</p>
 </article>
 
+
+
 <article class="parte" id="parte-3" aria-labelledby="p3h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p3h">How do you turn public data into something people understand?</h3>
-<p class="resposta">Combine <b>an open source and a question</b> from everyday people. Someone built New York with 1,012 real buildings and, underneath, the subway and a water tunnel from 1917. Someone also put transit in the Netherlands on a live 3D map. The data was already there.</p>
-</div><figure><img alt="Subway station attached to a block of earth floating in midair" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"><figcaption>New York off the ground. Video by <a href="https://x.com/0x_kern/status/2135423634864779333" target="_blank" rel="noopener">@0x_kern</a></figcaption></figure></div>
+<p class="resposta">Combine <b>one open data source and one question</b> from everyday people. Someone built New York with 1,012 real buildings and, underneath, the subway and a 1917 water tunnel. Someone also built Dutch public transit as a live 3D map. The data was already there.</p>
+</div><figure><img alt="Subway station attached to a block of earth floating in the air" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"><figcaption>New York off the ground. Video by <a href="https://x.com/0x_kern/status/2135423634864779333" target="_blank" rel="noopener">@0x_kern</a></figcaption></figure></div>
 <div class="lab">
 <h4>The bus vanished from the map. What should the dashboard show?</h4>
 <div class="ops" data-grupo role="group" aria-label="Data status"><button type="button" data-ver="vivo">The data just arrived</button><button type="button" data-ver="est">The position is calculated</button><button type="button" data-ver="caiu">The source stopped</button></div>
 <div aria-live="polite">
-<div class="cx painel" data-caso="vivo"><p class="placa"><b>Line 12</b><span>at Central Square</span><i>14:07</i></p><h5>Place and time of the data</h5><p>With the time on screen, people know whether they can trust it.</p></div>
-<div class="cx painel" data-caso="est"><p class="placa est"><b>Line 12</b><span>near Central Square</span><i>estimated</i></p><h5>The word “estimated”</h5><p>On the Netherlands map, the train's position is estimated. People who miss the bus because of the dashboard won't come back.</p></div>
-<div class="cx painel" data-caso="caiu"><p class="placa nao"><b>Line 12</b><span>no data</span><i>since 14:07</i></p><h5>A warning, never old data</h5><p>Showing the last location as if it were current is the worst mistake: it looks right.</p></div>
+<div class="cx painel" data-caso="vivo"><p class="placa"><b>Line 12</b><span>at Central Square</span><i>14:07</i></p><h5>Place and time of the data</h5><p>With the time on screen, people know if they can trust it.</p></div>
+<div class="cx painel" data-caso="est"><p class="placa est"><b>Line 12</b><span>near Central Square</span><i>estimated</i></p><h5>The word “estimated”</h5><p>On the Dutch map, the train's position is estimated. People who miss the bus because of the dashboard don't come back.</p></div>
+<div class="cx painel" data-caso="caiu"><p class="placa nao"><b>Line 12</b><span>no data</span><i>since 14:07</i></p><h5>A warning, never old data</h5><p>Showing the last point as if it were current is the worst mistake: it looks right.</p></div>
 </div>
 <p class="mini">Line and time made up for this example.</p>
 </div>
 <div class="faca-cab"><p class="kicker">How to do it</p>
 <h4 class="faca-t">A map of your city with open data</h4></div>
 <ol class="faz">
-<li><div><h5>You ask the AI</h5><p>“I want to see [the buses] in [city] on a 3D map. First, find public sources and show me the address, the license, how often it updates, and whether it requires signing up. Wait for me to choose.”</p></div><div><h5>What you see</h5><p>A short list of sources, with what each one allows.</p></div><div><h5>If it goes wrong</h5><p>Your city doesn't publish it? Change the question: rain, road work, schools. Don't let the AI make up data.</p></div></li>
-<li><div><h5>You ask the AI</h5><p>“Build the page with source [2]. Show the time of the latest data. If the source goes down, say so.”</p></div><div><h5>What you see</h5><p>The map, with the source written on screen.</p></div><div><h5>If it goes wrong</h5><p>Compare three points with the official website. They don't match? Ask the AI to find the cause before making it pretty.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“I want to see [the buses] in [city] on a 3D map. First, find public sources and show me the address, license, how often each one updates, and whether it requires sign-up. Wait for me to choose.”</p></div><div><h5>What you get</h5><p>A short list of sources, with what each one allows.</p></div><div><h5>If it goes wrong</h5><p>Your city doesn't publish it? Change the question: rain, roadwork, schools. Don't let the AI make up data.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“Build the page with source [2]. Show the time of the latest data. If the source goes down, say so.”</p></div><div><h5>What you get</h5><p>The map, with the source written on screen.</p></div><div><h5>If it goes wrong</h5><p>Compare three points with the official website. They don't match? Ask it to find the cause before making things pretty.</p></div></li>
 </ol>
 <div class="quiz"><h4>Check that it's clear</h4>
-<p>Léo wants a dashboard with their store's sales. What is the first test?</p>
-<div class="ops"><button type="button" data-q="Color doesn't show whether the math is right.">See if the colors match</button><button type="button" data-q="Fast and wrong is still wrong.">See if it opens fast</button><button type="button" data-q="ok|Right. If the total doesn't match, the rest of the dashboard is misleading too.">See if the total matches the register</button></div>
+<p>Léo wants a dashboard with his store's sales. What is the first test?</p>
+<div class="ops"><button type="button" data-q="Color doesn't show whether the math is right.">See if the colors match the store's</button><button type="button" data-q="Fast and wrong is still wrong.">See if it opens fast</button><button type="button" data-q="ok|Correct. If the total doesn't match, the rest of the dashboard misleads too.">See if the total matches the cash register</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Dig deeper</h4>
-<details><summary>Can you do it with the whole planet?</summary><p>There is an open source project, gods-eye-view, that puts flights and other data on the globe. We found no proof that it was made with Opus 5.6. Start smaller: one neighborhood, one question.</p></details>
-<details><summary>What about the free financial terminal?</summary><p>@DefiWimar showed a market dashboard made in 13 hours, by their account, to replace a service they say costs more than US$30,000 a year. No one has checked the dashboard's data. Don't use it for investing. The good idea is a different one: a dashboard for your business, with your numbers.</p></details>
+<details><summary>Can you do this with the whole planet?</summary><p>There's an open-source project, gods-eye-view, that puts flights and other data on the globe. We found no proof that it was made with Opus 5.6. Start smaller: one neighborhood, one question.</p></details>
+<details><summary>What about the free financial terminal?</summary><p>@DefiWimar showed a market dashboard built in 13 hours, by their account, to replace a service they say costs more than US$30,000 a year. No one has checked the dashboard's data. Don't use it to invest. The good idea is a different one: a dashboard for your business, with your numbers.</p></details>
 <details><summary>Does an open map require credit?</summary><p>Yes. OpenStreetMap, for example, requires its name on screen. Write down the source of every piece of data.</p></details>
 </div>
 <p class="analogia"><b>Like in everyday life:</b> it's the sign at the bus stop. It's only useful if it shows the right time.</p>
@@ -713,33 +726,33 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 <article class="parte" id="parte-4" aria-labelledby="p4h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p4h">How do you get value from papers and videos nobody opens?</h3>
-<p class="resposta">Ask the AI to <b>read, measure and show where it got things</b>. Someone tracked an astronaut's jump frame by frame and got 1.75, close to the Moon's gravity (1.62; on Earth it is 9.8). Another person put their saved travel videos on a map.</p>
-</div><figure><img alt="Chart with height and time of two jumps and the value 1.75" height="505" loading="lazy" src="../assets/parte-4.jpg" width="900"><figcaption>The math of the jump on the Moon. Video by <a href="https://x.com/rektbutwiser/status/2135841197877023219" target="_blank" rel="noopener">@rektbutwiser</a></figcaption></figure></div>
+<p class="resposta">Ask the AI to <b>read, measure, and show where it got it</b>. People tracked an astronaut's jump frame by frame and got 1.75 m/s², close to the Moon's gravity (1.62; on Earth it's 9.8). Someone else put their saved travel videos on a map.</p>
+</div><figure><img alt="Chart showing height and time for two jumps and the value 1.75" height="505" loading="lazy" src="../assets/parte-4.jpg" width="900"><figcaption>The math behind the Moon jump. Video by <a href="https://x.com/rektbutwiser/status/2135841197877023219" target="_blank" rel="noopener">@rektbutwiser</a></figcaption></figure></div>
 <div class="lab">
 <h4>Change the door size and see the jump height</h4>
 <p class="mut">In the video, the door in the background takes up 300 points on the screen. The person's hips rise 60.</p>
 <div class="ops" data-grupo role="group" aria-label="Door size"><button type="button" data-ver="210">2.10 m door</button><button type="button" data-ver="240">2.40 m door</button><button type="button" data-ver="sem">I don't know the size</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="210"><p class="gr">42 cm jump</p><p>Each point is worth 0.7 cm. 60 × 0.7 = 42.</p></div>
-<div class="cx" data-caso="240"><p class="gr">48 cm jump</p><p>Same video, different door: 6 cm more. The AI got the math right; the measurement is what changed.</p></div>
-<div class="cx" data-caso="sem"><p class="gr">A 60-point jump. That's it.</p><p>Without something of known size, there are no centimeters. If the AI gives a number, it guessed.</p></div>
+<div class="cx" data-caso="210"><p class="gr">42 cm jump</p><p>Each point equals 0.7 cm. 60 × 0.7 = 42.</p></div>
+<div class="cx" data-caso="240"><p class="gr">48 cm jump</p><p>Same video, different door: 6 cm more. The AI got the math right; the door size is what changed.</p></div>
+<div class="cx" data-caso="sem"><p class="gr">A 60-point jump. That's all.</p><p>Without something of known size, there are no centimeters. If the AI gives you a number, it guessed.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">How to do it</p>
 <h4 class="faca-t">An old letter read line by line</h4></div>
 <ol class="faz">
-<li><div><h5>You ask the AI</h5><p>“This is a photo of [a certificate from 1902]. Transcribe it line by line, with the original spelling. Mark doubtful words with [?] and don't fill in what has faded away.”</p></div><div><h5>What appears</h5><p>The text, with the doubts marked.</p></div><div><h5>If it goes wrong</h5><p>No doubts at all on old paper is a bad sign. Ask for two readings of the hard words.</p></div></li>
-<li><div><h5>You ask the AI</h5><p>“Now make a table with name, date, place and the line you got it from.”</p></div><div><h5>What appears</h5><p>A table you can check against the photo.</p></div><div><h5>If it goes wrong</h5><p>A name without a source line comes off the table.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“This is a photo of [a certificate from 1902]. Transcribe it line by line, keeping the original spelling. Mark doubtful words with [?] and don't fill in what has faded away.”</p></div><div><h5>You get</h5><p>The text, with the doubts marked.</p></div><div><h5>If it goes wrong</h5><p>No doubts at all on old paper is a bad sign. Ask for two readings of the hard words.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“Now make a table with name, date, place, and the line you got it from.”</p></div><div><h5>You get</h5><p>A table you can check against the photo.</p></div><div><h5>If it goes wrong</h5><p>A name with no source line comes off the table.</p></div></li>
 </ol>
 <div class="quiz"><h4>Check that it's clear</h4>
 <p>The AI found Ana's grandmother's last name in an old record. What comes first?</p>
-<div class="ops"><button type="button" data-q="The same last name doesn't prove you're related.">Tell the whole family</button><button type="button" data-q="ok|Right. The photo and an expert are worth more than the AI's certainty.">Find the line in the photo and show it to someone who knows</button><button type="button" data-q="The second answer may repeat the same mistake.">Ask the AI if it is sure</button></div>
+<div class="ops"><button type="button" data-q="The same last name doesn't prove you're related.">Tell the whole family</button><button type="button" data-q="ok|Right. Then show it to someone who knows old documents.">Check the line in the original photo</button><button type="button" data-q="The second answer may repeat the same mistake.">Ask the AI if it's sure about it</button></div>
 <p class="dito" aria-live="polite"></p></div>
-<div class="fundo"><h4>Going deeper</h4>
-<details><summary>How do I turn my saved videos into a map?</summary><p>Gather the links in a list. Ask for the place, the neighborhood and what each video recommends. An uncertain place gets marked “check” and stays off the map. @MakiHacks did this with Singapore, with a day-by-day plan.</p></details>
-<details><summary>What about the last name on the 1385 parchment?</summary><p>The document exists: it is the one that paved the way for the union between Poland and Lithuania. We could not confirm the story of the family said to have found its name there.</p></details>
-<details><summary>UFO or balloon?</summary><p>A video went around in which Claude says the object looks like a balloon. We did not find the source. The good use is to ask for calculations and hypotheses, with what would rule out each one, not a hunch.</p></details>
-<details><summary>Does it work for a car crash?</summary><p>@edgecase411 rebuilt a crash in 3D from the car's camera, to see it from other angles. It helps explain what happened. It is not a forensic analysis: what the camera did not see is guesswork.</p></details>
+<div class="fundo"><h4>Dig deeper</h4>
+<details><summary>How do I turn my saved videos into a map?</summary><p>Gather the links in a list. Ask for the place, the neighborhood, and what each video recommends. An uncertain place gets marked “check” and stays off the map. @MakiHacks did this with Singapore, with a day-by-day itinerary.</p></details>
+<details><summary>What about the last name on the 1385 parchment?</summary><p>The document exists: it's the one that paved the way for the union between Poland and Lithuania. We couldn't confirm the story of the family said to have found their name in it.</p></details>
+<details><summary>UFO or balloon?</summary><p>A video went around in which Claude says the object looks like a balloon. We didn't find the source. The good use is to ask for calculations and hypotheses, with what would rule out each one, not a guess.</p></details>
+<details><summary>Does it work for a car crash?</summary><p>@edgecase411 rebuilt a crash in 3D from the car's camera footage, to see it from other angles. It helps explain what happened. It's not a forensic analysis: whatever the camera didn't see is guesswork.</p></details>
 </div>
 <p class="analogia"><b>Like in everyday life:</b> it's the student who shows their work. The answer alone gets no credit.</p>
 <p class="guarde"><span>Remember this</span> Every answer points to the line or frame it came from.</p>
@@ -774,6 +787,8 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 <p class="guarde"><span>Remember this</span> Always ask: who made it, with which AI and who checked it?</p>
 </article>
 
+
+
 <div class="lado"><h3>The 5 paths side by side</h3>
 <div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Path</th><th>You bring</th><th>You get</th><th>Watch out</th></tr></thead><tbody>
 <tr><th>1 · Video from code</th><td data-c="You bring">one sentence describing the scene</td><td data-c="You get">a 5- to 15-second film, with sound</td><td data-c="Watch out">approve three frames first</td></tr>
@@ -784,43 +799,45 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 </tbody></table></div></div>
 </div></section>
 
+
+
 <section id="ideias"><div class="wrap">
 <p class="kicker">The ideas</p>
-<h2>What people have made, and what's left for you</h2>
-<p class="sub">These examples are other people's work, with names and links. <b>Verified:</b> we found the author's post, website, or code. <b>Partly:</b> some details appear only on other pages. <b>Unconfirmed:</b> we couldn't find the source; the idea still stands.</p>
+<h2>What people have already made, and what's left for you</h2>
+<p class="sub">These examples are other people's work. When we found the source, we list it with name and link. <b>Verified:</b> we found the author's post, site or code, or a news story about the case. <b>Partly:</b> some details appear only on other pages. <b>Unconfirmed:</b> we didn't find who made it; we keep just the idea, with no link.</p>
 <div class="vitrine">
 <figure><img alt="View from inside the car in the race made with code" height="360" loading="lazy" src="../assets/caso-corrida.jpg" width="640"><figcaption>Race · @alexalbert__</figcaption></figure>
 <figure><img alt="Squirrel paws on moss and leaves" height="360" loading="lazy" src="../assets/caso-esquilo.jpg" width="640"><figcaption>Squirrel · @DanielZambrini</figcaption></figure>
 <figure><img alt="Black hole drawn in chalk" height="360" loading="lazy" src="../assets/caso-singularidade.jpg" width="640"><figcaption>Singularity · @Avenoxai</figcaption></figure>
 <figure><img alt="Skateboarding game on a street" height="360" loading="lazy" src="../assets/caso-skate.jpg" width="640"><figcaption>Skateboarding · @higgsfield_ai</figcaption></figure>
 <figure><img alt="Orange octopus inside a shell on a table" height="360" loading="lazy" src="../assets/caso-polvo.jpg" width="640"><figcaption>Octopus · @dfeinition</figcaption></figure>
-<figure><img alt="3D floor plan of a house" height="360" loading="lazy" src="../assets/caso-planta.jpg" width="640"><figcaption>Floor plan · @Solvaix</figcaption></figure>
+<figure><img alt="3D house floor plan" height="360" loading="lazy" src="../assets/caso-planta.jpg" width="640"><figcaption>Floor plan · @Solvaix</figcaption></figure>
 </div>
 <div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>What they made</th><th>Status</th><th>What you can do</th></tr></thead><tbody>
-<tr><th>1. A race in the rain, made entirely with code from one prompt</th><td data-c="Status">Verified · <a href="https://x.com/alexalbert__/status/2135115179168072052" target="_blank" rel="noopener">@alexalbert__</a></td><td data-c="What you can do">a video intro or product ad with no filming (<a href="#parte-1">path 1</a>)</td></tr>
+<tr><th>1. A race in the rain, all in code, from one prompt</th><td data-c="Status">Verified · <a href="https://x.com/alexalbert__/status/2135115179168072052" target="_blank" rel="noopener">@alexalbert__</a></td><td data-c="What you can do">a video opening or product ad with no filming (<a href="#parte-1">path 1</a>)</td></tr>
 <tr><th>2. A 3-minute film about the singularity</th><td data-c="Status">Verified, open source · <a href="https://github.com/avenoxai/tebesir" target="_blank" rel="noopener">@Avenoxai</a></td><td data-c="What you can do">a class or talk in the form of a film (<a href="#parte-1">path 1</a>)</td></tr>
 <tr><th>3. A squirrel's life through its own eyes: 30 seconds, 2,479 lines of code</th><td data-c="Status">Verified, open source · <a href="https://github.com/Zambrini/squirrel-view-opus-5-6" target="_blank" rel="noopener">@DanielZambrini</a></td><td data-c="What you can do">tell a story through the eyes of a person or an object (<a href="#parte-1">path 1</a>)</td></tr>
-<tr><th>4. A skateboarding game in the browser</th><td data-c="Status">Verified; the visuals came from other generators · <a href="https://x.com/higgsfield_ai/status/2136478641848463818" target="_blank" rel="noopener">@higgsfield_ai</a></td><td data-c="What you can do">a short game for a brand, event, or school</td></tr>
-<tr><th>5. A surfing game in about an hour</th><td data-c="Status">Author unconfirmed</td><td data-c="What you can do">a one-key game to promote a place</td></tr>
-<tr><th>6. The same room for US$500, US$5,000, and US$50,000</th><td data-c="Status">Partly · <a href="https://www.evalcases.com/cases/opus-5-6-same-room-three-budgets" target="_blank" rel="noopener">@mika_systems</a></td><td data-c="What you can do">a proposal with three price levels (<a href="#parte-2">path 2</a>)</td></tr>
-<tr><th>7. A 3D apartment with price tags on the furniture</th><td data-c="Status">Partly; made with Opus 5.5 · <a href="https://github.com/davidfromkansas/playground/pull/38" target="_blank" rel="noopener">@davidfromkansas</a></td><td data-c="What you can do">a showcase for a thrift store, property, or inventory (<a href="#parte-2">path 2</a>)</td></tr>
-<tr><th>8. A house floor plan with 13,747 objects</th><td data-c="Status">Partly · <a href="https://x.com/Solvaix/status/2135464430284464411" target="_blank" rel="noopener">@Solvaix</a></td><td data-c="What you can do">bring your architect a well-organized idea; it's not for construction (<a href="#parte-2">path 2</a>)</td></tr>
-<tr><th>9. A desk octopus that hides when someone gets close</th><td data-c="Status">Verified; assembled by hand · <a href="https://x.com/dfeinition/status/2135100077215461639" target="_blank" rel="noopener">@dfeinition</a></td><td data-c="What you can do">a custom giveaway or holder made on a 3D printer</td></tr>
-<tr><th>10. Underground New York, with 1,012 real buildings and a water tunnel from 1917</th><td data-c="Status">Verified · <a href="https://x.com/0x_kern/status/2135423634864779333" target="_blank" rel="noopener">@0x_kern</a></td><td data-c="What you can do">show your neighborhood, a construction project, or a new subdivision (<a href="#parte-3">path 3</a>)</td></tr>
+<tr><th>4. A skateboarding game in the browser</th><td data-c="Status">Verified; the visuals came from other generators · <a href="https://x.com/higgsfield_ai/status/2136478641848463818" target="_blank" rel="noopener">@higgsfield_ai</a></td><td data-c="What you can do">a short game for a brand, event or school</td></tr>
+<tr><th>5. A surfing game in the browser</th><td data-c="Status">Author unconfirmed</td><td data-c="What you can do">a one-key game to promote a place</td></tr>
+<tr><th>6. The same room for US$500, US$5,000 and US$50,000</th><td data-c="Status">Partly · <a href="https://www.evalcases.com/cases/opus-5-6-same-room-three-budgets" target="_blank" rel="noopener">@mika_systems</a></td><td data-c="What you can do">a proposal in three price ranges (<a href="#parte-2">path 2</a>)</td></tr>
+<tr><th>7. A 3D apartment with price tags on the furniture</th><td data-c="Status">Partly; made with Opus 5.5 · <a href="https://github.com/davidfromkansas/playground/pull/38" target="_blank" rel="noopener">@davidfromkansas</a></td><td data-c="What you can do">a showcase for a thrift store, property or inventory (<a href="#parte-2">path 2</a>)</td></tr>
+<tr><th>8. A house floor plan with 13,747 objects</th><td data-c="Status">Partly · <a href="https://x.com/Solvaix/status/2135464430284464411" target="_blank" rel="noopener">@Solvaix</a></td><td data-c="What you can do">take your organized idea to an architect; it's not for building from (<a href="#parte-2">path 2</a>)</td></tr>
+<tr><th>9. A desk octopus that hides when someone gets close</th><td data-c="Status">Verified; assembled by hand · <a href="https://x.com/dfeinition/status/2135100077215461639" target="_blank" rel="noopener">@dfeinition</a></td><td data-c="What you can do">a custom giveaway or stand made on a 3D printer</td></tr>
+<tr><th>10. Underground New York, with 1,012 real buildings and a water tunnel from 1917</th><td data-c="Status">Verified · <a href="https://x.com/0x_kern/status/2135423634864779333" target="_blank" rel="noopener">@0x_kern</a></td><td data-c="What you can do">show your neighborhood, a construction project or a new subdivision (<a href="#parte-3">path 3</a>)</td></tr>
 <tr><th>11. Live 3D view of public transit in the Netherlands</th><td data-c="Status">Verified; train positions are estimated · <a href="https://ovnl.app/" target="_blank" rel="noopener">ovnl.app</a></td><td data-c="What you can do">a dashboard with your city's public data (<a href="#parte-3">path 3</a>)</td></tr>
-<tr><th>12. A free financial terminal, built in 13 hours, according to the author</th><td data-c="Status">Partly · <a href="https://x.com/DefiWimar/status/2135735197907980598" target="_blank" rel="noopener">@DefiWimar</a></td><td data-c="What you can do">a dashboard for your business; don't use it for investing (<a href="#parte-3">path 3</a>)</td></tr>
-<tr><th>13. Gravity measured from the Apollo 16 jump: 1.75</th><td data-c="Status">Partly · <a href="https://x.com/rektbutwiser/status/2135841197877023219" target="_blank" rel="noopener">@rektbutwiser</a></td><td data-c="What you can do">measure movement in sports, a class, or a machine (<a href="#parte-4">path 4</a>)</td></tr>
-<tr><th>14. A car crash recreated in 3D, seen from several angles</th><td data-c="Status">Partly · <a href="https://x.com/edgecase411/status/2135558627201282236" target="_blank" rel="noopener">@edgecase411</a></td><td data-c="What you can do">explain an accident or a process; it's not a forensic analysis (<a href="#parte-4">path 4</a>)</td></tr>
-<tr><th>15. Saved videos turned into a travel map</th><td data-c="Status">Partly · <a href="https://x.com/MakiHacks/status/2135495604272861442" target="_blank" rel="noopener">@MakiHacks</a></td><td data-c="What you can do">an itinerary, neighborhood guide, or customer map (<a href="#parte-4">path 4</a>)</td></tr>
-<tr><th>16. A last name on a parchment from 1385</th><td data-c="Status">Unconfirmed</td><td data-c="What you can do">read old family letters and certificates (<a href="#parte-4">path 4</a>)</td></tr>
-<tr><th>17. UFO or balloon</th><td data-c="Status">Unconfirmed</td><td data-c="What you can do">ask for calculations and possible explanations, not a guess (<a href="#parte-4">path 4</a>)</td></tr>
-<tr><th>18. A Pompeii ceiling pieced back together: 255 fragments</th><td data-c="Status">Verified; the missing parts are guesswork · <a href="https://roman-empire.net/discoveries/pompeii-ceiling-ai-reconstruction-opus" target="_blank" rel="noopener">@deedydas</a></td><td data-c="What you can do">piece together a torn photo, pottery, or document</td></tr>
+<tr><th>12. A free financial terminal, built in 13 hours, according to the author</th><td data-c="Status">Partly · <a href="https://x.com/DefiWimar/status/2135735197907980598" target="_blank" rel="noopener">@DefiWimar</a></td><td data-c="What you can do">a dashboard for your business; don't use it to invest (<a href="#parte-3">path 3</a>)</td></tr>
+<tr><th>13. Gravity measured from a jump on Apollo 16: 1.75</th><td data-c="Status">Partly · <a href="https://x.com/rektbutwiser/status/2135841197877023219" target="_blank" rel="noopener">@rektbutwiser</a></td><td data-c="What you can do">measure movement in sports, a class or a machine (<a href="#parte-4">path 4</a>)</td></tr>
+<tr><th>14. A car crash recreated in 3D, from several angles</th><td data-c="Status">Partly · <a href="https://x.com/edgecase411/status/2135558627201282236" target="_blank" rel="noopener">@edgecase411</a></td><td data-c="What you can do">explain an accident or a process; it's not a forensic analysis (<a href="#parte-4">path 4</a>)</td></tr>
+<tr><th>15. Saved videos become a travel map</th><td data-c="Status">Partly · <a href="https://x.com/MakiHacks/status/2135495604272861442" target="_blank" rel="noopener">@MakiHacks</a></td><td data-c="What you can do">an itinerary, neighborhood guide or customer map (<a href="#parte-4">path 4</a>)</td></tr>
+<tr><th>16. A last name on a parchment from 1385</th><td data-c="Status">Unconfirmed</td><td data-c="What you can do">read an old family letter or certificate (<a href="#parte-4">path 4</a>)</td></tr>
+<tr><th>17. UFO or balloon</th><td data-c="Status">Unconfirmed</td><td data-c="What you can do">ask for calculations and possible explanations instead of a guess (<a href="#parte-4">path 4</a>)</td></tr>
+<tr><th>18. A Pompeii ceiling put back together: 255 fragments</th><td data-c="Status">Verified; the missing parts are guesswork · <a href="https://roman-empire.net/discoveries/pompeii-ceiling-ai-reconstruction-opus" target="_blank" rel="noopener">@deedydas</a></td><td data-c="What you can do">piece together a torn photo, pottery or a document</td></tr>
 <tr><th>19. Typing without a keyboard</th><td data-c="Status">Verified; accuracy not measured · <a href="https://x.com/mukuarchives/status/2135226955347943509" target="_blank" rel="noopener">@mukuarchives</a></td><td data-c="What you can do">use gestures as commands; and be careful with passwords (<a href="#parte-5">path 5</a>)</td></tr>
 <tr><th>20. An analysis of the Oscar envelope scene</th><td data-c="Status">Unconfirmed</td><td data-c="What you can do">study the pacing and pauses in your own recording (<a href="#parte-5">path 5</a>)</td></tr>
 <tr><th>21. A reading of Neil Armstrong's face</th><td data-c="Status">It's a joke video · <a href="https://x.com/arc_courier/status/2135644426525433947" target="_blank" rel="noopener">@arc_courier</a></td><td data-c="What you can do">nothing: AI can't detect lies from a face (<a href="#parte-5">path 5</a>)</td></tr>
-<tr><th>Bonus. Shredded paper pieced back together</th><td data-c="Status">Verified; done with GPT-6.3 Astra · <a href="https://fortune.com/2026/12/18/openai-astra-shredded-documents-avengers-doomsday-ai-backlash/" target="_blank" rel="noopener">Thijs Simonian</a></td><td data-c="What you can do">switch from a strip-cut shredder to a very fine-cut one (<a href="#parte-5">path 5</a>)</td></tr>
+<tr><th>Bonus. Shredded paper put back together</th><td data-c="Status">Verified; made with GPT-6.3 Astra · <a href="https://fortune.com/2026/12/18/openai-astra-shredded-documents-avengers-doomsday-ai-backlash/" target="_blank" rel="noopener">Thijs Simonian</a></td><td data-c="What you can do">switch from strip-cut shredding to very fine cutting (<a href="#parte-5">path 5</a>)</td></tr>
 </tbody></table></div>
-<p class="moral">The pattern repeats: the person brought their own material and clear criteria. The AI did the long work.</p>
+<p class="moral">The pattern repeats: the person brought their own material and a clear standard. The AI did the long work.</p>
 </div></section>
 
 <section id="importantes"><div class="wrap">
@@ -848,6 +865,8 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 </div>
 </div></section>
 
+
+
 <section id="custos"><div class="wrap">
 <p class="kicker">How much it costs</p>
 <h2>What is free and what uses AI</h2>
@@ -867,6 +886,8 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 <p class="sub">What saves the most of your limit is approving three simple frames before asking for the final polish.</p>
 </div></section>
 
+
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Before you install</p>
 <h2>What you need, and what the kit doesn't promise</h2>
@@ -875,16 +896,16 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 <h3>You need</h3>
 <ul class="lista sim">
 <li><div><strong>Claude Code or Codex.</strong><span>These are AIs that work with files and run programs on your computer, with your permission.</span></div></li>
-<li><div><strong>A computer, for the video.</strong><span>With three free programs: Node, Chrome, and ffmpeg. The AI checks for them and helps you install them.</span></div></li>
-<li><div><strong>Something of your own.</strong><span>A photo, measurements, a list, a video, or a sentence that describes the scene.</span></div></li>
+<li><div><strong>A computer, for the video.</strong><span>With four free programs: Node (runs the kit), Chrome (draws), ffmpeg (puts the video together), and Python 3 (checks it). The AI sees what's missing and helps you install it.</span></div></li>
+<li><div><strong>Something of your own.</strong><span>A photo, a measurement, a list, a video, or a sentence that describes the scene.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
 <h3>The kit doesn't promise</h3>
 <ul class="lista">
-<li><div><strong>Realistic people.</strong><span>Faces, bodies, water, and fabric are not the strong points of video made with code.</span></div></li>
+<li><div><strong>Realistic people.</strong><span>Faces, bodies, water, and fabric aren't the strong suit of video made with code.</span></div></li>
 <li><div><strong>A movie from a single prompt.</strong><span>It takes several rounds. Our house still looks like a scale model.</span></div></li>
-<li><div><strong>That everything is tested.</strong><span>We tested the video path, on Linux. We haven't tested Mac, Windows, or the prompts for the other paths yet.</span></div></li>
+<li><div><strong>That everything is tested.</strong><span>We tested the video path, on Linux. Mac, Windows, and the prompts for the other paths haven't been tested yet.</span></div></li>
 </ul>
 </div>
 </div>
@@ -909,31 +930,33 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 </div>
 </div></section>
 
+
+
 <section id="comecar"><div class="wrap"><div class="col">
 <p class="kicker">Get the kit</p>
-<h2>To get started, paste this prompt into your AI</h2>
+<h2>To start, paste this prompt into your AI</h2>
 <ol class="tres">
-<li><p>Open Claude Code or Codex in a folder of your own.</p></li>
-<li><p>Paste the prompt. The AI reads the kit, explains what you can do, and asks one thing at a time.</p></li>
+<li><p>Create an empty folder on your computer. In the Claude app, go to <b>Code</b> and choose that folder. If you use ChatGPT, open the folder in <b>Codex</b>. The regular chat in your browser doesn’t touch your files.</p></li>
+<li><p>Paste the prompt. The AI reads the kit, explains what you can do, and asks one question at a time.</p></li>
 <li><p>Choose <a href="#jeitos">one of the five paths</a>, approve the sample, and keep going.</p></li>
 </ol>
 <div class="pedido">
 <div class="pedido-barra">
-<p>The text is for the AI. You only need to copy it.</p>
+<p>This text is for the AI. You only need to copy it.</p>
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
 </div>
 <pre id="pedidoTxt">I want to create something with the kit https://github.com/inematds/video-codecc56.
-Read the README, IDEIAS.md, PEDIDOS.md, and MANUAL.md, and explain to me in plain language what I can do and what the kit doesn't promise.
-Then ask me, one thing at a time: what I want to create, what material I already have, and who it is for.
-Before installing any program, tell me which one it is and what it's for, and wait for my yes.
-If it's a video, follow MANUAL.md: show me three frames (beginning, middle, and end) and wait for my yes before raising the quality.
-If it's not a video, use the closest prompt in PEDIDOS.md and show me a sample before doing the rest.</pre>
+Read the README, IDEIAS.md, PEDIDOS.md, and MANUAL.md, and explain to me in plain language what I can do and what the kit doesn’t promise.
+Then ask me, one question at a time: what I want to create, what material I already have, and who it is for.
+Before installing any program, tell me which one it is and what it’s for, and wait for my yes.
+If it’s a video, follow MANUAL.md: show me three frames (beginning, middle, and end) and wait for my yes before raising the quality.
+If it’s not a video, use the closest prompt in PEDIDOS.md and show me a sample before doing the rest.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
 <div class="bloco"><h3>Just want to understand, without installing?</h3><p class="mut">Climb <a href="#parte-1">the clock ladder</a> here on the page and read <a href="#ideias">the ideas</a>.</p></div>
-<div class="bloco"><h3>Where to download?</h3><p class="mut">There's no installer: it's a folder of files. The repository is <a href="https://github.com/inematds/video-codecc56" target="_blank" rel="noopener">github.com/inematds/video-codecc56</a>.</p></div>
+<div class="bloco"><h3>Where do you download it?</h3><p class="mut">There’s no installer: it’s a folder of files. The repository is <a href="https://github.com/inematds/video-codecc56" target="_blank" rel="noopener">github.com/inematds/video-codecc56</a>.</p></div>
 <div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/inematds/video-codecc56/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/video-codecc56/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
 </div>
 </div></div></section>
@@ -941,6 +964,8 @@ If it's not a video, use the closest prompt in PEDIDOS.md and show me a sample b
 <section id="video" data-gv-secao hidden><div class="wrap">
 <p class="kicker">Videos</p>
 <h2>Watch the project on video</h2>
+
+
 
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
 
@@ -952,13 +977,13 @@ If it's not a video, use the closest prompt in PEDIDOS.md and show me a sample b
 
 <section id="prova"><div class="wrap">
 <p class="kicker">Measured</p>
-<h2>The same scene, on the first and last step</h2>
-<figure class="filme"><video controls loop muted playsinline preload="metadata" width="1280" height="720" poster="/video-codecc56/guia/assets/degrau-1-e-6-capa.jpg" src="../assets/degrau-1-e-6.mp4" aria-label="The clock at step 1, on the left, and at step 6, on the right"></video><figcaption>On the left, just the shapes. On the right, with light, detail, lens, motion, and finishing touches.</figcaption></figure>
+<h2>The same scene, on the first step and the last</h2>
+<figure class="filme"><video controls loop muted playsinline preload="metadata" width="1280" height="720" poster="/video-codecc56/guia/assets/degrau-1-e-6-capa.jpg" src="../assets/degrau-1-e-6.mp4" aria-label="The clock on step 1, on the left, and on step 6, on the right"></video><figcaption>On the left, just the shapes. On the right, with light, detail, lens, motion and finishing touches.</figcaption></figure>
 <div class="numeros">
-<div class="numero"><b>64</b><span>drawings per frame, on average, become one frame of the film.</span></div>
+<div class="numero"><b>64</b><span>drawings per frame, on average, become one frame of the video.</span></div>
 <div class="numero"><b>1 min 55 s</b><span>to draw the 12-second clock in high definition.</span></div>
 <div class="numero"><b>3 min 23 s</b><span>to draw the 10-second house, also in high definition.</span></div>
-<div class="numero"><b>10 of 22</b><span>cases checked against the author's post, site, or code. The others have a caveat in the table.</span></div>
+<div class="numero"><b>10 of 22</b><span>cases checked in the author's post, website or code; one of them, in a news story. The others have a caveat in the table.</span></div>
 </div>
 <p class="sub" style="font-size:.93rem">Measured on December 30, 2026, on Linux with an NVIDIA GB10 chip and the graphics card turned on. This is only the drawing time; the chat with the AI doesn't count.</p>
 </div></section>
@@ -974,6 +999,8 @@ If it's not a video, use the closest prompt in PEDIDOS.md and show me a sample b
 <details><summary>Do my files go to the internet?</summary><p>Whatever you show the AI is sent to its service, just like in any chat. The video is drawn on your computer. Don't send someone else's document without permission.</p></details>
 </div>
 </div></div></section>
+
+
 
 <section class="fecho"><div class="wrap">
 <h2>What scene would you make if you didn't have to film it?</h2>

@@ -173,6 +173,8 @@ window.FILME = { largura: L, altura: A, fps: H.fps, duracao: H.duracao, tela, pr
 node estudio/render.mjs filmes/anel --gpu --quadros 0,2,3.9 --largura 1280 --altura 720 --amostras 8 --saida saida/anel-rascunho
 ```
 
+Sin tarjeta de video, quita `--gpu` aquí también.
+
 🧠 Abre los tres. ¿El anillo cabe entero? ¿Se ve la piedra? Si no, corrige la cámara antes de hablar de luz.
 
 **Comprueba:** `ls saida/anel-rascunho/quadros` → tres archivos PNG.
@@ -184,6 +186,8 @@ node estudio/render.mjs filmes/anel --gpu --quadros 0,2,3.9 --largura 1280 --alt
 ```bash
 node estudio/render.mjs filmes/anel --gpu
 ```
+
+Sin tarjeta de video, quita `--gpu` aquí también.
 
 **Comprueba:** `ls saida/anel/anel.mp4` → el archivo existe.
 

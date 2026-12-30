@@ -499,7 +499,8 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 .placa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:0 0 14px!important;max-width:none!important;padding:14px 16px;border-radius:10px;border:1px solid var(--ok);background:var(--okbg)}
 .placa b{font:800 1.15rem Sora,sans-serif}.placa i{margin-left:auto;font:700 1rem "JetBrains Mono",monospace}
 .placa.est{border-style:dashed;border-color:var(--amb)}.placa.nao{border-color:var(--bad);background:var(--badbg)}
-@media(max-width:680px){.vitrine{grid-template-columns:1fr 1fr;gap:12px}}
+.fundo .tabela.empilha th{white-space:normal}
+@media(max-width:680px){.trilha{position:static;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.vitrine{grid-template-columns:1fr 1fr;gap:12px}}
 </style>
 </head>
 <body>
@@ -512,7 +513,7 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
     <span class="sep" aria-hidden="true">-</span>
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
-  <nav class="menu" aria-label="Seções"><a href="#quem">Por onde começar</a><a href="#passos">Como fazer</a><a href="#jeitos">5 caminhos</a><a href="#ideias">As ideias</a><a href="#custos">Quanto custa</a><a href="#comecar">Pegue o kit</a></nav>
+  <nav class="menu" aria-label="Seções"><a href="#passos">Como fazer</a><a href="#jeitos">5 caminhos</a><a href="#ideias">As ideias</a><a href="#custos">Quanto custa</a><a href="#comecar">Pegue o kit</a></nav>
   <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
 </div></div>
 
@@ -630,12 +631,12 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 </ol>
 <div class="quiz"><h4>Confira se ficou claro</h4>
 <p>Bia recebeu os três quadros. O produto ficou pequeno e cortado na borda. O que ela pede agora?</p>
-<div class="ops"><button type="button" data-q="Desfoque não conserta enquadramento.">Um fundo mais desfocado</button><button type="button" data-q="ok|Certo. Primeiro o degrau de baixo; depois a beleza.">Outro enquadramento, ainda sem luz</button><button type="button" data-q="Seria pagar o acabamento de uma cena torta.">O vídeo final, para ver melhor</button></div>
+<div class="ops"><button type="button" data-q="Desfoque não conserta enquadramento.">Um fundo mais desfocado, como no cinema</button><button type="button" data-q="ok|Certo. Primeiro o degrau de baixo; depois a beleza.">Outro enquadramento, ainda sem luz</button><button type="button" data-q="Seria pagar o acabamento de uma cena torta.">O vídeo final, para ver melhor</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Mais fundo</h4>
 <details><summary>Qual é o truque do desfoque e do rastro?</summary><p>O computador desenha o mesmo quadro 64 vezes, mexe um pouquinho na lente, no instante e na luz, e tira a média. O que está fora de foco se espalha. O que anda rápido vira rastro. É o que uma câmera faz com a luz.</p></details>
 <details><summary>Por que fazer em código, e não em um gerador de vídeo?</summary><p>Porque dá para mudar uma coisa só. Na corrida, a cor do carro é uma linha do código: troca e desenha de novo, sem mexer no resto. O preço é o trabalho: rosto, corpo, água e pano realistas não são o forte deste caminho.</p></details>
-<details><summary>Dá para juntar os dois?</summary><p>Dá, no caminho misto. O Claude vira o diretor: escreve o que se vê primeiro, para onde a câmera vai e como uma cena passa à outra. O código faz o quadro inicial e o final, e um gerador de vídeo por IA liga os dois com aparência realista. Você perde controle: letras e formas podem mudar. Esses geradores costumam cobrar; confira antes. Para um personagem que se repete, faça primeiro uma ficha com ele de frente, de lado e de costas. Já fizeram assim o filme de um caranguejo.</p></details>
+<details><summary>Dá para juntar os dois?</summary><p>Dá, no caminho misto. O Claude vira o diretor: escreve o que se vê primeiro, para onde a câmera vai e como uma cena passa à outra. O código faz o quadro inicial e o final, e um gerador de vídeo por IA liga os dois com aparência realista. Você perde controle: letras e formas podem mudar. Esses geradores costumam cobrar; confira antes. Para um personagem que se repete, faça primeiro uma ficha com ele de frente, de lado e de costas. Já fizeram assim o filme de um caranguejo.</p><div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>O que muda</th><th>Só código</th><th>Código + gerador</th></tr></thead><tbody><tr><th>Controle</th><td data-c="Só código">cor, texto e forma exatos</td><td data-c="Código + gerador">o gerador pode mudar letra e forma</td></tr><tr><th>Aparência</th><td data-c="Só código">maquete, produto, máquina</td><td data-c="Código + gerador">mais perto da filmagem</td></tr><tr><th>Exemplo</th><td data-c="Só código">a casa deste guia, que se abre em andares</td><td data-c="Código + gerador">casa fechada no início, aberta no fim; o gerador faz a passagem</td></tr><tr><th>Custo</th><td data-c="Só código">o limite da sua assinatura</td><td data-c="Código + gerador">o limite e, em geral, o preço do gerador</td></tr></tbody></table></div></details>
 <details><summary>Quanto dura cada cena?</summary><p>De 5 a 15 segundos. Filme maior é a soma de cenas curtas. O filme de 3 minutos sobre a singularidade, de Avenox, tem o plano inteiro em um arquivo só, com o código aberto.</p></details>
 </div>
 <p class="analogia"><b>Como no dia a dia:</b> é pintar a casa. Ninguém escolhe o quadro da parede antes de rebocar.</p>
@@ -698,7 +699,7 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 </ol>
 <div class="quiz"><h4>Confira se ficou claro</h4>
 <p>Léo quer um painel com as vendas da loja dele. Qual é o primeiro teste?</p>
-<div class="ops"><button type="button" data-q="Cor não mostra se a conta está certa.">Ver se as cores combinam</button><button type="button" data-q="Rápido e errado continua errado.">Ver se abre rápido</button><button type="button" data-q="ok|Certo. Se o total não bate, o resto do painel também engana.">Ver se o total bate com o caixa</button></div>
+<div class="ops"><button type="button" data-q="Cor não mostra se a conta está certa.">Ver se as cores combinam com as da loja</button><button type="button" data-q="Rápido e errado continua errado.">Ver se abre rápido</button><button type="button" data-q="ok|Certo. Se o total não bate, o resto do painel também engana.">Ver se o total bate com o caixa</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Mais fundo</h4>
 <details><summary>Dá para fazer com o planeta inteiro?</summary><p>Há um projeto de código aberto, o gods-eye-view, que põe voos e outros dados sobre o globo. Não achamos prova de que foi feito com o Opus 5.6. Comece menor: um bairro, uma pergunta.</p></details>
@@ -712,7 +713,7 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 <article class="parte" id="parte-4" aria-labelledby="p4h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p4h">Como tirar valor do papel e do vídeo que ninguém abre?</h3>
-<p class="resposta">Peça para a IA <b>ler, medir e mostrar de onde tirou</b>. Seguiram o pulo de um astronauta quadro a quadro e chegaram a 1,75, perto da gravidade da Lua (1,62; na Terra é 9,8). Outra pessoa pôs os vídeos de viagem salvos em um mapa.</p>
+<p class="resposta">Peça para a IA <b>ler, medir e mostrar de onde tirou</b>. Seguiram o pulo de um astronauta quadro a quadro e chegaram a 1,75 m/s², perto da gravidade da Lua (1,62; na Terra é 9,8). Outra pessoa pôs os vídeos de viagem salvos em um mapa.</p>
 </div><figure><img alt="Gráfico com altura e tempo de dois pulos e o valor 1,75" height="505" loading="lazy" src="assets/parte-4.jpg" width="900"><figcaption>A conta do pulo na Lua. Vídeo de <a href="https://x.com/rektbutwiser/status/2135841197877023219" target="_blank" rel="noopener">@rektbutwiser</a></figcaption></figure></div>
 <div class="lab">
 <h4>Mude a medida da porta e veja a altura do salto</h4>
@@ -732,7 +733,7 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 </ol>
 <div class="quiz"><h4>Confira se ficou claro</h4>
 <p>A IA achou o sobrenome da avó de Ana em um registro antigo. O que vem primeiro?</p>
-<div class="ops"><button type="button" data-q="Sobrenome igual não prova parentesco.">Contar para a família toda</button><button type="button" data-q="ok|Certo. A foto e um especialista valem mais que a certeza da IA.">Achar a linha na foto e mostrar a quem entende</button><button type="button" data-q="A segunda resposta pode repetir o mesmo erro.">Perguntar à IA se ela tem certeza</button></div>
+<div class="ops"><button type="button" data-q="Sobrenome igual não prova parentesco.">Contar para a família toda</button><button type="button" data-q="ok|Certo. Depois, mostre a quem entende de documento antigo.">Conferir a linha na foto original</button><button type="button" data-q="A segunda resposta pode repetir o mesmo erro.">Perguntar à IA se ela tem certeza disso</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Mais fundo</h4>
 <details><summary>Como virar mapa os vídeos que salvei?</summary><p>Junte os links em uma lista. Peça lugar, bairro e o que cada vídeo recomenda. O lugar incerto fica marcado como “conferir” e fora do mapa. @MakiHacks fez isso com Singapura, com roteiro por dia.</p></details>
@@ -785,7 +786,7 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 <section id="ideias"><div class="wrap">
 <p class="kicker">As ideias</p>
 <h2>O que já fizeram, e o que sobra para você</h2>
-<p class="sub">Os casos são de outras pessoas, com nome e link. <b>Conferido:</b> achamos a publicação, o site ou o código do autor. <b>Em parte:</b> alguns dados só aparecem em outras páginas. <b>Sem confirmação:</b> não achamos a fonte; fica a ideia.</p>
+<p class="sub">Os casos são de outras pessoas. Quando achamos a fonte, ela vai com nome e link. <b>Conferido:</b> achamos a publicação, o site ou o código do autor, ou uma reportagem sobre o caso. <b>Em parte:</b> alguns dados só aparecem em outras páginas. <b>Sem confirmação:</b> não achamos quem fez; fica só a ideia, sem link.</p>
 <div class="vitrine">
 <figure><img alt="Visão de dentro do carro na corrida em código" height="360" loading="lazy" src="assets/caso-corrida.jpg" width="640"><figcaption>Corrida · @alexalbert__</figcaption></figure>
 <figure><img alt="Patas de esquilo no musgo e nas folhas" height="360" loading="lazy" src="assets/caso-esquilo.jpg" width="640"><figcaption>Esquilo · @DanielZambrini</figcaption></figure>
@@ -799,7 +800,7 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 <tr><th>2. Filme de 3 minutos sobre a singularidade</th><td data-c="Situação">Conferido, código aberto · <a href="https://github.com/avenoxai/tebesir" target="_blank" rel="noopener">@Avenoxai</a></td><td data-c="O que você pode fazer">aula ou palestra em forma de filme (<a href="#parte-1">caminho 1</a>)</td></tr>
 <tr><th>3. A vida de um esquilo, pelos olhos dele: 30 segundos, 2.479 linhas de código</th><td data-c="Situação">Conferido, código aberto · <a href="https://github.com/Zambrini/squirrel-view-opus-5-6" target="_blank" rel="noopener">@DanielZambrini</a></td><td data-c="O que você pode fazer">contar uma história pelos olhos de alguém ou de um objeto (<a href="#parte-1">caminho 1</a>)</td></tr>
 <tr><th>4. Jogo de skate no navegador</th><td data-c="Situação">Conferido; o visual veio de outros geradores · <a href="https://x.com/higgsfield_ai/status/2136478641848463818" target="_blank" rel="noopener">@higgsfield_ai</a></td><td data-c="O que você pode fazer">jogo curto para marca, evento ou escola</td></tr>
-<tr><th>5. Jogo de surfe em cerca de uma hora</th><td data-c="Situação">Autor sem confirmação</td><td data-c="O que você pode fazer">jogo de uma tecla para divulgar um lugar</td></tr>
+<tr><th>5. Jogo de surfe no navegador</th><td data-c="Situação">Autor sem confirmação</td><td data-c="O que você pode fazer">jogo de uma tecla para divulgar um lugar</td></tr>
 <tr><th>6. O mesmo quarto por US$ 500, US$ 5.000 e US$ 50.000</th><td data-c="Situação">Em parte · <a href="https://www.evalcases.com/cases/opus-5-6-same-room-three-budgets" target="_blank" rel="noopener">@mika_systems</a></td><td data-c="O que você pode fazer">proposta em três faixas de preço (<a href="#parte-2">caminho 2</a>)</td></tr>
 <tr><th>7. Apartamento em 3D com etiqueta de preço nos móveis</th><td data-c="Situação">Em parte; feito com o Opus 5.5 · <a href="https://github.com/davidfromkansas/playground/pull/38" target="_blank" rel="noopener">@davidfromkansas</a></td><td data-c="O que você pode fazer">vitrine para brechó, imóvel ou estoque (<a href="#parte-2">caminho 2</a>)</td></tr>
 <tr><th>8. Planta de casa com 13.747 objetos</th><td data-c="Situação">Em parte · <a href="https://x.com/Solvaix/status/2135464430284464411" target="_blank" rel="noopener">@Solvaix</a></td><td data-c="O que você pode fazer">levar a ideia organizada ao arquiteto; não serve para construir (<a href="#parte-2">caminho 2</a>)</td></tr>
@@ -873,7 +874,7 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 <h3>Você precisa de</h3>
 <ul class="lista sim">
 <li><div><strong>O Claude Code ou o Codex.</strong><span>São IAs que mexem em arquivos e rodam programas no seu computador, com a sua permissão.</span></div></li>
-<li><div><strong>Um computador, para o vídeo.</strong><span>Com três programas gratuitos: Node, Chrome e ffmpeg. A IA verifica e ajuda a instalar.</span></div></li>
+<li><div><strong>Um computador, para o vídeo.</strong><span>Com quatro programas gratuitos: Node (roda o kit), Chrome (desenha), ffmpeg (monta o vídeo) e Python 3 (confere). A IA vê o que falta e ajuda a instalar.</span></div></li>
 <li><div><strong>Algo seu.</strong><span>Foto, medida, lista, vídeo ou uma frase que conta a cena.</span></div></li>
 </ul>
 </div>
@@ -911,7 +912,7 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 <p class="kicker">Pegue o kit</p>
 <h2>Para começar, cole este pedido na sua IA</h2>
 <ol class="tres">
-<li><p>Abra o Claude Code ou o Codex em uma pasta sua.</p></li>
+<li><p>Crie uma pasta vazia no computador. No aplicativo do Claude, entre em <b>Code</b> e escolha essa pasta. Se você usa o ChatGPT, abra a pasta no <b>Codex</b>. A conversa comum, do navegador, não mexe nos seus arquivos.</p></li>
 <li><p>Cole o pedido. A IA lê o kit, explica o que dá para fazer e pergunta uma coisa por vez.</p></li>
 <li><p>Escolha <a href="#jeitos">um dos cinco caminhos</a>, aprove a amostra e siga.</p></li>
 </ol>
@@ -951,7 +952,7 @@ Se não for vídeo, use o pedido mais próximo do PEDIDOS.md e me mostre uma amo
 <div class="numero"><b>64</b><span>desenhos por quadro, em média, viram um quadro do filme.</span></div>
 <div class="numero"><b>1 min 55 s</b><span>para desenhar o relógio de 12 segundos em alta definição.</span></div>
 <div class="numero"><b>3 min 23 s</b><span>para desenhar a casa de 10 segundos, também em alta definição.</span></div>
-<div class="numero"><b>10 de 22</b><span>casos conferidos na publicação, no site ou no código do autor. Os outros têm a ressalva na tabela.</span></div>
+<div class="numero"><b>10 de 22</b><span>casos conferidos na publicação, no site ou no código do autor; um deles, em reportagem. Os outros têm a ressalva na tabela.</span></div>
 </div>
 <p class="sub" style="font-size:.93rem">Medido em 30/12/2026, em Linux com chip NVIDIA GB10 e placa de vídeo ligada. É só o tempo de desenhar; a conversa com a IA não entra na conta.</p>
 </div></section>

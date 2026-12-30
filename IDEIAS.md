@@ -1,6 +1,6 @@
 # 21 ideias com o Opus 5.6 e o que fazer com cada uma
 
-Os casos são de outras pessoas, com link. **Conferido** quer dizer que achamos a publicação, o site ou o código do autor. **Em parte** quer dizer que alguns dados só aparecem em outras páginas. **Sem confirmação** quer dizer que não achamos a fonte: fica a ideia, sem os números.
+Os casos são de outras pessoas. Quando achamos a fonte, ela vai com nome e link. **Conferido** quer dizer que achamos a publicação, o site ou o código do autor, ou uma reportagem sobre o caso. **Em parte** quer dizer que alguns dados só aparecem em outras páginas. **Sem confirmação** quer dizer que não achamos a fonte: fica a ideia, sem os números.
 
 | # | O que fizeram | Situação | A oportunidade para você | Por onde começar |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ Os casos são de outras pessoas, com link. **Conferido** quer dizer que achamos 
 | 16 | Teto de Pompeia remontado ([@deedydas](https://roman-empire.net/discoveries/pompeii-ceiling-ai-reconstruction-opus)) | conferido; o que falta é suposição | juntar pedaços: foto rasgada, cerâmica, documento | escaneie cada pedaço com fundo liso |
 | 16b | Papel picado remontado ([Thijs Simonian](https://fortune.com/2026/12/18/openai-astra-shredded-documents-avengers-doomsday-ai-backlash/)) | conferido; **feito com o GPT-6.3 Astra**, não com o Claude | picar papel em tiras já não protege segredo | use corte bem fino |
 | 17 | Vídeos salvos viram mapa de viagem ([@MakiHacks](https://x.com/MakiHacks/status/2135495604272861442)) | em parte | roteiro de viagem, guia de bairro, mapa de clientes | lista de 20 links ou endereços |
-| 18 | Jogo de surfe em cerca de uma hora | autor sem confirmação | jogo simples para divulgar um lugar ou esporte | navegador e uma tecla |
+| 18 | Jogo de surfe no navegador | autor sem confirmação | jogo simples para divulgar um lugar ou esporte | navegador e uma tecla |
 | 19 | A vida de um esquilo ([@DanielZambrini](https://github.com/Zambrini/squirrel-view-opus-5-6)) | conferido, código aberto | contar uma história pelos olhos de alguém ou de um objeto | [MANUAL](MANUAL.md) |
 | 20 | Digitar sem teclado ([@mukuarchives](https://x.com/mukuarchives/status/2135226955347943509)) | conferido; acerto não medido | gesto como comando em exposição ou acessibilidade. E cuidado: vídeo das mãos pode revelar senha | vídeo de cima, bem iluminado |
 | 21 | Leitura do rosto de Neil Armstrong ([@arc_courier](https://x.com/arc_courier/status/2135644426525433947)) | é um vídeo de piada | nenhuma: IA **não** descobre mentira pelo rosto | veja abaixo |
