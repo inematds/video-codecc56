@@ -126,9 +126,10 @@ function flagsNavegador(pastaPerfil, l, a, semSandbox) {
   const f = [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${pastaPerfil}`,
     // com placa: ANGLE nativo do sistema. Sem placa: WebGL calculado pela CPU.
-    ...(USA_GPU ? ['--enable-gpu', ...(process.platform === 'linux' ? ['--use-angle=vulkan', '--enable-features=Vulkan'] : [])]
+    ...(USA_GPU ? ['--enable-gpu', ...(process.platform !== 'linux' ? [] : usaEgl() ? ['--use-gl=angle', '--use-angle=gl-egl'] : ['--use-angle=vulkan', '--enable-features=Vulkan'])]
       : ['--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']), '--ignore-gpu-blocklist',
     '--force-color-profile=srgb', '--force-device-scale-factor=1', `--window-size=${l},${a}`,
+    '--password-store=basic', // no Linux, sem isto o navegador pode travar esperando o cofre de senhas
     '--hide-scrollbars', '--mute-audio', '--no-first-run', '--no-default-browser-check',
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
     '--disable-extensions', '--disable-component-update', '--disable-sync', '--disable-features=Translate,MediaRouter',
@@ -138,12 +139,30 @@ function flagsNavegador(pastaPerfil, l, a, semSandbox) {
   return f;
 }
 
+// Linux com NVIDIA: aponta o driver certo. Sem isto o navegador testa drivers de outras placas, reinicia a GPU e o quadro sai preto.
+const NV_VULKAN = '/usr/share/vulkan/icd.d/nvidia_icd.json', NV_EGL = '/usr/share/glvnd/egl_vendor.d/10_nvidia.json';
+// Sem ninguém logado na área de trabalho, o usuário pode ficar sem acesso a /dev/dri. O Vulkan precisa dele; o EGL da NVIDIA, não.
+function semDri() {
+  try {
+    const placas = fs.readdirSync('/dev/dri').filter((n) => n.startsWith('renderD'));
+    return !placas.some((n) => { try { fs.accessSync('/dev/dri/' + n, fs.constants.R_OK | fs.constants.W_OK); return true; } catch { return false; } });
+  } catch { return true; }
+}
+function usaEgl() { return process.platform === 'linux' && fs.existsSync(NV_EGL) && semDri(); }
+function ambienteNavegador() {
+  const env = { ...process.env };
+  if (!USA_GPU || process.platform !== 'linux') return env;
+  if (usaEgl()) env.__EGL_VENDOR_LIBRARY_FILENAMES ||= NV_EGL;
+  else if (fs.existsSync(NV_VULKAN)) env.VK_DRIVER_FILES ||= NV_VULKAN;
+  return env;
+}
+
 async function abrirNavegador(binario, l, a) {
   // navegador em snap só enxerga pastas dentro de ~/snap
   const base = binario.includes('/snap/') ? path.join(os.homedir(), 'snap/chromium/common') : os.tmpdir();
   for (const semSandbox of [false, true]) {
     const perfil = await fsp.mkdtemp(path.join(base, 'video-codecc56-'));
-    const proc = spawn(binario, flagsNavegador(perfil, l, a, semSandbox), { stdio: ['ignore', 'ignore', 'pipe'] });
+    const proc = spawn(binario, flagsNavegador(perfil, l, a, semSandbox), { stdio: ['ignore', 'ignore', 'pipe'], env: ambienteNavegador() });
     let erro = '';
     const ws = await new Promise((resolve) => {
       const limite = setTimeout(() => resolve(null), 30000);
@@ -200,6 +219,10 @@ export async function abrirPagina(binario, url, l, a) {
     }
     if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') {
       problemas.push('console.error: ' + m.params.args.map(x => x.value ?? x.description ?? '').join(' '));
+    }
+    // a placa caiu no meio: sem parar aqui, o filme sairia preto e com cara de sucesso
+    if (m.method === 'Runtime.consoleAPICalled' && m.params.args.some(x => /context lost/i.test(String(x.value ?? '')))) {
+      problemas.push('a placa de vídeo reiniciou no meio do desenho (WebGL perdido): rode de novo');
     }
     if (m.method === 'Network.requestWillBeSent') {
       const u = m.params.request.url;

@@ -146,6 +146,8 @@ Troque o assunto e use o pedido da seção 4.
 - **Beleza no lugar errado.** A luz mais forte caiu numa chapa lisa. Ela tem de cair no assunto.
 - **Claraboia laranja, na casa.** Ficou chapada e disputa a atenção com a porta amarela. Deixamos assim para você ver: uma cor de destaque por cena.
 
+**Quadro preto no Linux com `--gpu`?** O estúdio já escolhe o driver da NVIDIA e para com erro se a placa reiniciar no meio. Se ainda sair preto, rode sem `--gpu`: demora bem mais. Se assim aparecer a imagem, o problema é a placa, e não a cena.
+
 ## 10. De onde veio o método
 
 Lemos o código de dois filmes que o público viu nas redes e que os autores publicaram com licença aberta (MIT):
