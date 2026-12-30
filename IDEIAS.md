@@ -1,6 +1,6 @@
 # 21 ideias com o Opus 5.6 e o que fazer com cada uma
 
-Os casos são de outras pessoas. Quando achamos a fonte, ela vai com nome e link. **Conferido** quer dizer que achamos a publicação, o site ou o código do autor, ou uma reportagem sobre o caso. **Em parte** quer dizer que alguns dados só aparecem em outras páginas. **Sem confirmação** quer dizer que não achamos a fonte: fica a ideia, sem os números.
+Os casos são de outras pessoas. Quando achamos a fonte, ela vai com nome e link. **Conferido** quer dizer que achamos a publicação, o site ou o código do autor, ou uma reportagem sobre o caso. **Em parte** quer dizer que alguns dados só aparecem em outras páginas. **Sem confirmação** quer dizer que vimos o caso ser comentado, mas não achamos a publicação original (casos 1, 8, 15 e 18). Não há link porque não temos um confiável para dar: aproveite a ideia, não o caso.
 
 | # | O que fizeram | Situação | A oportunidade para você | Por onde começar |
 |---|---|---|---|---|
@@ -19,8 +19,8 @@ Os casos são de outras pessoas. Quando achamos a fonte, ela vai com nome e link
 | 13 | Venda de móveis num cenário 3D ([@davidfromkansas](https://github.com/davidfromkansas/playground/pull/38)) | em parte; feito com o Opus 5.5 | vitrine 3D para brechó, imóvel ou estoque | 5 itens com foto, medida e preço |
 | 14 | Terminal financeiro grátis ([@DefiWimar](https://x.com/DefiWimar/status/2135735197907980598)) | em parte | painel do **seu** negócio. Não use para investir sem conferir os dados | uma planilha de vendas |
 | 15 | Sobrenome num pergaminho de 1385 | sem confirmação | ler carta, certidão e documento antigo da família | foto nítida; confira com quem entende |
-| 16 | Teto de Pompeia remontado ([@deedydas](https://roman-empire.net/discoveries/pompeii-ceiling-ai-reconstruction-opus)) | conferido; o que falta é suposição | juntar pedaços: foto rasgada, cerâmica, documento | escaneie cada pedaço com fundo liso |
-| 16b | Papel picado remontado ([Thijs Simonian](https://fortune.com/2026/12/18/openai-astra-shredded-documents-avengers-doomsday-ai-backlash/)) | conferido; **feito com o GPT-6.3 Astra**, não com o Claude | picar papel em tiras já não protege segredo | use corte bem fino |
+| 16 | Teto de Pompeia remontado ([@deedydas](https://roman-empire.net/discoveries/pompeii-ceiling-ai-reconstruction-opus)) | conferido em reportagem; o que falta é suposição | juntar pedaços: foto rasgada, cerâmica, documento | escaneie cada pedaço com fundo liso |
+| 16b | Papel picado remontado ([Thijs Simonian](https://fortune.com/2026/12/18/openai-astra-shredded-documents-avengers-doomsday-ai-backlash/)) | conferido em reportagem; **feito com o GPT-6.3 Astra**, não com o Claude | picar papel em tiras já não protege segredo | use corte bem fino |
 | 17 | Vídeos salvos viram mapa de viagem ([@MakiHacks](https://x.com/MakiHacks/status/2135495604272861442)) | em parte | roteiro de viagem, guia de bairro, mapa de clientes | lista de 20 links ou endereços |
 | 18 | Jogo de surfe no navegador | autor sem confirmação | jogo simples para divulgar um lugar ou esporte | navegador e uma tecla |
 | 19 | A vida de um esquilo ([@DanielZambrini](https://github.com/Zambrini/squirrel-view-opus-5-6)) | conferido, código aberto | contar uma história pelos olhos de alguém ou de um objeto | [MANUAL](MANUAL.md) |

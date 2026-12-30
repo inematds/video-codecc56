@@ -75,7 +75,7 @@ Crea la carpeta filmes/anel con los archivos index.html e historia.json exactame
 `filmes/anel/index.html`
 
 ```html
-<!doctype html><html lang="pt-br"><meta charset="utf-8"><title>O anel</title>
+<!doctype html><html lang="es"><meta charset="utf-8"><title>El anillo</title>
 <style>html,body{margin:0;background:#0c0c10}canvas{display:block;margin:auto}</style>
 <canvas id="tela"></canvas>
 <script type="module">

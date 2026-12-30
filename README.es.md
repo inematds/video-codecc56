@@ -58,14 +58,14 @@ Necesitas Node 22 o más reciente, Chrome o Chromium y ffmpeg. El verificador us
 ```bash
 git clone https://github.com/inematds/video-codecc56.git
 cd video-codecc56
-# três quadros de rascunho
+# tres cuadros de borrador
 node estudio/render.mjs filmes/relogio --gpu --quadros 1,6,11 --largura 1280 --altura 720 --amostras 8
-# filme completo, deitado e em pé
+# película completa, horizontal y vertical
 node estudio/render.mjs filmes/relogio --gpu
 node estudio/render.mjs filmes/relogio --gpu --largura 1080 --altura 1920 --saida saida/em-pe
-# um degrau da escada (1 a 6)
+# un peldaño de la escalera (1 a 6)
 node estudio/render.mjs filmes/relogio --gpu --degrau 1 --inicio 8 --fim 10 --sem-som --saida saida/degrau-1
-# conferência
+# revisión
 python3 estudio/conferir.py saida/relogio/relogio.mp4 --folha saida/relogio/folha.jpg
 ```
 

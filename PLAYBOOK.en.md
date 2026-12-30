@@ -77,7 +77,7 @@ Create the folder filmes/anel with the files index.html and historia.json exactl
 `filmes/anel/index.html`
 
 ```html
-<!doctype html><html lang="pt-br"><meta charset="utf-8"><title>O anel</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><title>The ring</title>
 <style>html,body{margin:0;background:#0c0c10}canvas{display:block;margin:auto}</style>
 <canvas id="tela"></canvas>
 <script type="module">
