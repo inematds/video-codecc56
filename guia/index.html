@@ -501,6 +501,7 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 .placa.est{border-style:dashed;border-color:var(--amb)}.placa.nao{border-color:var(--bad);background:var(--badbg)}
 .fundo .tabela.empilha th{white-space:normal}
 @media(max-width:680px){.trilha{position:static;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.vitrine{grid-template-columns:1fr 1fr;gap:12px}}
+#como-fizemos h3{margin:38px 0 8px}#como-fizemos .pedido{margin-top:16px}#como-fizemos .lista{margin-top:14px}#como-fizemos .pedido-barra p{flex:1 1 220px}
 </style>
 </head>
 <body>
@@ -513,7 +514,7 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
     <span class="sep" aria-hidden="true">-</span>
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
-  <nav class="menu" aria-label="Seções"><a href="#passos">Como fazer</a><a href="#jeitos">5 caminhos</a><a href="#ideias">As ideias</a><a href="#custos">Quanto custa</a><a href="#comecar">Pegue o kit</a></nav>
+  <nav class="menu" aria-label="Seções"><a href="#passos">Como fazer</a><a href="#jeitos">5 caminhos</a><a href="#ideias">As ideias</a><a href="#custos">Quanto custa</a><a href="#comecar">Pegue o kit</a><a href="#como-fizemos">Como fizemos</a></nav>
   <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
 </div></div>
 
@@ -957,6 +958,84 @@ Se não for vídeo, use o pedido mais próximo do PEDIDOS.md e me mostre uma amo
 <p class="sub" style="font-size:.93rem">Medido em 30/12/2026, em Linux com chip NVIDIA GB10 e placa de vídeo ligada. É só o tempo de desenhar; a conversa com a IA não entra na conta.</p>
 </div></section>
 
+<section id="como-fizemos"><div class="wrap"><div class="col">
+<p class="kicker">Por dentro</p>
+<h2>Como fizemos: o pedido e os comandos</h2>
+<p class="sub">Este é o caminho real da casa que se abre no ar: o que pedimos, o que a IA rodou e o que ainda ficou fraco. No aplicativo do computador, em vez dos comandos do item 1, abra a pasta do kit (<a href="#comecar">veja como</a>) e cole o pedido na conversa. Os programas do item 1 valem nos dois casos.</p>
+<figure class="filme"><video controls loop muted playsinline preload="metadata" width="1280" height="720" poster="/video-codecc56/guia/assets/casa-capa.jpg" src="assets/casa.mp4" aria-label="A casa em maquete se abre em camadas e volta a encaixar"></video><figcaption>A casa que saiu deste pedido: 10 segundos, escrita em código.</figcaption></figure>
+<h3>1. Abrir a IA dentro do kit</h3>
+<p>No terminal, a janela em que se digitam comandos. Para abrir o kit, você precisa do Git e do Claude Code. Para gerar o vídeo, também do Node 22 ou mais novo, do Chrome ou Chromium e do FFmpeg; para conferir, do Python 3. Se faltar algum, peça ajuda à IA para instalar antes de colar o pedido.</p>
+<div class="pedido copia">
+<div class="pedido-barra">
+<p>Baixa o kit, entra na pasta e abre o Claude.</p>
+<button class="btn" type="button" data-copia="cf1">Copiar os comandos</button>
+</div>
+<pre id="cf1">git clone https://github.com/inematds/video-codecc56.git
+cd video-codecc56
+claude</pre>
+</div>
+<h3>2. O pedido que colamos</h3>
+<p>É o pedido real. Tiramos só os caminhos da nossa máquina e as regras internas dela. Para a sua cena, troque o que vem depois dos dois-pontos e o nome da pasta <code>filmes/casa</code>, que já existe no kit. “Suba os degraus” quer dizer melhorar a cena aos poucos, conferindo a imagem a cada rodada.</p>
+<div class="pedido copia">
+<div class="pedido-barra">
+<p>O texto é para a IA.</p>
+<button class="btn" type="button" data-copia="cf2">Copiar o pedido da casa</button>
+</div>
+<pre id="cf2">Leia primeiro o MANUAL.md, depois o estudio/lente.js e a pasta filmes/relogio, que é o exemplo.
+
+O QUE ACONTECE: uma casa pequena de dois andares, em maquete, se abre no ar: o telhado sobe, o andar de cima sobe, os móveis aparecem, e tudo volta a encaixar.
+O QUADRO QUE A PESSOA VAI LEMBRAR: a casa toda aberta em camadas, flutuando, com as luzes de dentro acesas.
+PARECE COM: maquete de arquitetura fotografada em estúdio escuro.
+DURAÇÃO E FORMATO: 10 s, 30 quadros por segundo, deitado (1920x1080) e em pé (1080x1920).
+LUZ: quente por dentro da casa, contorno frio por fora, um detalhe amarelo #FACC15.
+CÂMERA: giro lento de maquete; foco na casa.
+SOM: um toque macio quando cada camada encaixa, na mesma conta da imagem; fundo discreto.
+NÃO QUERO: texto na tela, fundo claro, casa genérica sem móveis.
+
+Trabalhe sem perguntar; você mesmo aprova os três quadros do começo, com rigor. Suba os degraus e ABRA as imagens a cada rodada, corrigindo os três piores defeitos.
+Escreva só em filmes/casa/ e em saida/. Nada de instalar pacotes nem baixar arquivos.
+No fim, rode estudio/conferir.py em cada vídeo, abra a folha de quadros e corrija o que estiver errado.
+Conte com franqueza o que ainda está feio.</pre>
+</div>
+<h3>3. Os comandos que a IA roda</h3>
+<p>Você não precisa digitar nada disto: a IA roda sozinha. Se quiser rodar também, use o terminal dentro da pasta do kit. Sem placa de vídeo, tire o <code>--gpu</code>; funciona, só que bem mais devagar.</p>
+<div class="pedido copia">
+<div class="pedido-barra">
+<p><b>Rascunho:</b> três quadros soltos, para aprovar ou corrigir.</p>
+<button class="btn" type="button" data-copia="cf3">Copiar</button>
+</div>
+<pre id="cf3">node estudio/render.mjs filmes/casa --gpu --quadros 1,5,9 --largura 1280 --altura 720 --amostras 8 --saida saida/casa-r1</pre>
+</div>
+<div class="pedido copia">
+<div class="pedido-barra">
+<p><b>Filme final:</b> deitado e em pé.</p>
+<button class="btn" type="button" data-copia="cf4">Copiar</button>
+</div>
+<pre id="cf4">node estudio/render.mjs filmes/casa --gpu --saida saida/casa
+node estudio/render.mjs filmes/casa --gpu --largura 1080 --altura 1920 --saida saida/casa-em-pe</pre>
+</div>
+<div class="pedido copia">
+<div class="pedido-barra">
+<p><b>Só o som,</b> sem desenhar de novo.</p>
+<button class="btn" type="button" data-copia="cf5">Copiar</button>
+</div>
+<pre id="cf5">node estudio/render.mjs filmes/casa --so-som --saida saida/casa-som</pre>
+</div>
+<div class="pedido copia">
+<div class="pedido-barra">
+<p><b>Conferência:</b> procura defeitos e monta uma folha com os quadros.</p>
+<button class="btn" type="button" data-copia="cf6">Copiar</button>
+</div>
+<pre id="cf6">python3 estudio/conferir.py saida/casa/casa.mp4 --folha saida/casa/folha.jpg</pre>
+</div>
+<h3>4. O que aconteceu de verdade</h3>
+<ul class="lista sim">
+<li><div><strong>Não saiu de primeira</strong><span>foram 7 rodadas de imagem e 13 rascunhos, numa sessão de uns 73 minutos, contando a espera pela placa de vídeo.</span></div></li>
+<li><div><strong>O que a IA corrigiu olhando as imagens</strong><span>chaminé cortada, beiral tapando a janela, falha nas telhas, cena escura, folha de planta atravessando a parede e uma trama no granulado da imagem. Para clarear, a exposição foi de 1,25 para 3,0.</span></div></li>
+<li><div><strong>O que ainda está fraco</strong><span>a claraboia laranja ficou chapada e, no vídeo deitado, a casa aberta ocupa só um terço da largura.</span></div></li>
+<li><div><strong>O relógio foi diferente</strong><span>não nasceu de um pedido único. Foi feito em conversa, rodada por rodada, junto com o estúdio. Por isso não há um pedido dele para copiar.</span></div></li>
+</ul>
+</div></div></section>
 <section id="perguntas"><div class="wrap"><div class="col">
 <p class="kicker">Perguntas</p>
 <h2>Perguntas antes de começar</h2>
@@ -975,6 +1054,22 @@ Se não for vídeo, use o pedido mais próximo do PEDIDOS.md e me mostre uma amo
 <div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
 <p class="tresv"><a href="#jeitos">Os 5 caminhos</a> <span>·</span> <a href="https://github.com/inematds/video-codecc56/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a> <span>·</span> <a href="https://github.com/inematds/video-codecc56" target="_blank" rel="noopener">O kit no GitHub</a></p>
 </div></section>
+
+
+<script>
+/* Botões de copiar da seção "Como fizemos" */
+(function(){
+  [].forEach.call(document.querySelectorAll('[data-copia]'),function(b){
+    var pre=document.getElementById(b.getAttribute('data-copia')),orig=b.textContent,t,L={en:['Copied','Select and copy'],es:['Copiado','Selecciona y copia']}[document.documentElement.lang.slice(0,2)]||['Copiado','Selecione e copie'],av=document.getElementById('aviso');
+    function diz(x){b.textContent=x;if(av)av.textContent=x;clearTimeout(t);t=setTimeout(function(){b.textContent=orig;if(av)av.textContent=''},2500)}
+    function marca(){var r=document.createRange(),s=getSelection();r.selectNodeContents(pre);s.removeAllRanges();s.addRange(r);diz(L[1])}
+    function velho(){var a=document.createElement('textarea'),ok=false;a.value=pre.textContent;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove();ok?diz(L[0]):marca()}
+    b.addEventListener('click',function(){
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(pre.textContent).then(function(){diz(L[0])},velho);else velho();
+    });
+  });
+})();
+</script>
 
 </main>
 
