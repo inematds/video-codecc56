@@ -144,6 +144,10 @@ Troque o assunto e use o pedido da seção 4.
 - **Rastro picado no balanço.** 24 amostras eram poucas; 64 bastaram.
 - **Grão com desenho de tecido.** O sorteio do grão repetia e formava uma trama no fundo escuro. Já corrigido em `estudio/lente.js`.
 - **Beleza no lugar errado.** A luz mais forte caiu numa chapa lisa. Ela tem de cair no assunto.
+- **Manta atravessando a cama.** Na saída, a peça de baixo subia junto. Tire primeiro o que está por cima.
+- **Madeira riscada.** Onda forte demais no veio feito em código faz as linhas se cruzarem. Use onda baixa.
+- **Emenda na parede da janela.** Quatro caixas juntas mostram a junção. Faça uma chapa só, com o vão recortado.
+- **Borda da mesa no formato em pé.** O chão de fundo tem de ser bem maior que a cena.
 - **Claraboia laranja, na casa.** Ficou chapada e disputa a atenção com a porta amarela. Deixamos assim para você ver: uma cor de destaque por cena.
 
 **Quadro preto no Linux com `--gpu`?** O estúdio já escolhe o driver da NVIDIA e para com erro se a placa reiniciar no meio. Se ainda sair preto, rode sem `--gpu`: demora bem mais. Se assim aparecer a imagem, o problema é a placa, e não a cena.

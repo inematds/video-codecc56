@@ -1,6 +1,6 @@
 # El mismo cuarto, de tres maneras
 
-Un cuarto vacío se convierte en tres: sencillo, intermedio y de lujo. Las paredes, la ventana y el piso son siempre los mismos. Los muebles caen en su lugar, se van y dan paso a los siguientes. Al final, los tres cuartos aparecen juntos. Dura 12 segundos, en formato horizontal y vertical.
+Un cuarto vacío se convierte en tres: sencillo, intermedio y esmerado. Las paredes, la ventana y el piso son siempre los mismos. Los muebles caen en su lugar, se van y dan paso a los siguientes. Al final, los tres cuartos aparecen juntos. Dura 12 segundos, en formato horizontal y vertical.
 
 El nivel aparece solo en la plaquita amarilla: 1, 2 y 3. No hay precios en la pantalla, y los muebles son inventados, solo como ejemplo.
 
@@ -15,7 +15,7 @@ node estudio/render.mjs filmes/quarto-tres-precos --gpu --amostras 64 --largura 
 node estudio/render.mjs filmes/quarto-tres-precos --so-som                                           # solo el sonido
 ```
 
-**¿La imagen sale en negro?** El estudio ya se encarga de esto en Linux con tarjeta NVIDIA. Si aun así pasa, mira el final de la sección 9 del MANUAL.
+**¿La imagen sale en negro?** El estudio ya se encarga de esto en Linux con tarjeta NVIDIA. Si aun así pasa, ejecuta los comandos sin `--gpu`: tarda mucho más. Si así aparece la imagen, el problema es la tarjeta y no la escena.
 
 ## Qué cambiar para hacer tu propia versión
 

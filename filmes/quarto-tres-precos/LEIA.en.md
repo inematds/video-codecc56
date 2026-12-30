@@ -1,6 +1,6 @@
 # The same bedroom, three ways
 
-One empty room becomes three: simple, mid-range, and fancy. The walls, window, and floor are always the same. The furniture drops into place, then leaves and makes way for the next set. At the end, all three rooms appear together. It runs 12 seconds, in both landscape (wide) and portrait (tall).
+One empty room becomes three: basic, mid-range, and high-end. The walls, window, and floor are always the same. The furniture drops into place, then leaves and makes way for the next set. At the end, all three rooms appear together. It runs 12 seconds, in both landscape (wide) and portrait (tall).
 
 The level shows only on the small yellow sign: 1, 2, and 3. There are no prices on screen, and the furniture is made up, just as an example.
 
@@ -15,7 +15,7 @@ node estudio/render.mjs filmes/quarto-tres-precos --gpu --amostras 64 --largura 
 node estudio/render.mjs filmes/quarto-tres-precos --so-som                                           # sound only
 ```
 
-**Black picture?** The studio already takes care of this on Linux with an NVIDIA graphics card. If it still happens, see the end of section 9 in the MANUAL.
+**Black picture?** The studio already takes care of this on Linux with an NVIDIA graphics card. If it still happens, run the commands without `--gpu`: it takes much longer. If the picture shows up that way, the problem is the graphics card, not the scene.
 
 ## What to change to make your own
 

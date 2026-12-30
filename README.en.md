@@ -41,6 +41,7 @@ This kit helps you turn an idea of yours into a video, page, or dashboard made w
 - **[Studio](estudio/)**: the cinema lens (`lente.js`), the renderer (`render.mjs`), and the video checker (`conferir.py`).
 - **[Inside the clock](filmes/relogio)**: the proof scene, with all six steps to compare.
 - **[The House That Opens](filmes/casa)**: the manual's test, run by a fresh AI session that had only read this kit.
+- **[The same bedroom, three ways](filmes/quarto-tres-precos)**: an empty bedroom becomes basic, mid-range, and high-end; a template for a three-tier proposal.
 - **[Playbook](PLAYBOOK.en.md)**: from an empty folder to your first checked video, with every file and every test.
 
 ## Three views

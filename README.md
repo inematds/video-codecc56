@@ -39,6 +39,7 @@ Este kit serve para você transformar uma ideia sua em vídeo, página ou painel
 - **[Estúdio](estudio/)**: a lente de cinema (`lente.js`), o renderizador (`render.mjs`) e o conferidor de vídeo (`conferir.py`).
 - **[O relógio por dentro](filmes/relogio)**: a cena de prova, com os seis degraus para comparar.
 - **[A casa que se abre](filmes/casa)**: o teste do manual, feito por uma sessão nova da IA que só leu este kit.
+- **[O mesmo quarto, três jeitos](filmes/quarto-tres-precos)**: um quarto vazio vira simples, médio e caprichado; modelo para uma proposta em três faixas.
 - **[Playbook](PLAYBOOK.md)**: da pasta vazia ao primeiro vídeo conferido, com cada arquivo e cada teste.
 
 ## Três visões

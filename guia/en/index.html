@@ -501,7 +501,7 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 .placa.est{border-style:dashed;border-color:var(--amb)}.placa.nao{border-color:var(--bad);background:var(--badbg)}
 .fundo .tabela.empilha th{white-space:normal}
 @media(max-width:680px){.trilha{position:static;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.vitrine{grid-template-columns:1fr 1fr;gap:12px}}
-#como-fizemos h3{margin:38px 0 8px}#como-fizemos .pedido{margin-top:16px}#como-fizemos .lista{margin-top:14px}#como-fizemos .pedido-barra p{flex:1 1 220px}
+#cenas .pedido+p{margin-top:14px}:is(#como-fizemos,#cenas) h3{margin:38px 0 8px}:is(#como-fizemos,#cenas) .pedido{margin-top:16px}:is(#como-fizemos,#cenas) .lista{margin-top:14px}:is(#como-fizemos,#cenas) .pedido-barra p{flex:1 1 220px}
 </style>
 </head>
 <body>
@@ -908,7 +908,7 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 <tr><th>3. A squirrel's life through its own eyes: 30 seconds, 2,479 lines of code</th><td data-c="Status">Verified, open source · <a href="https://github.com/Zambrini/squirrel-view-opus-5-6" target="_blank" rel="noopener">@DanielZambrini</a></td><td data-c="What you can do">tell a story through the eyes of a person or an object (<a href="#parte-1">path 1</a>)</td></tr>
 <tr><th>4. A skateboarding game in the browser</th><td data-c="Status">Verified; the visuals came from other generators · <a href="https://x.com/higgsfield_ai/status/2136478641848463818" target="_blank" rel="noopener">@higgsfield_ai</a></td><td data-c="What you can do">a short game for a brand, event, or school</td></tr>
 <tr><th>5. A surfing game in the browser</th><td data-c="Status">Author unconfirmed</td><td data-c="What you can do">a one-key game to promote a place</td></tr>
-<tr><th>6. The same room on budgets of US$500, US$5,000, and US$50,000</th><td data-c="Status">Partially verified · <a href="https://www.evalcases.com/cases/opus-5-6-same-room-three-budgets" target="_blank" rel="noopener">@mika_systems</a></td><td data-c="What you can do">a proposal with three price levels (<a href="#parte-2">path 2</a>)</td></tr>
+<tr><th>6. The same room on budgets of US$500, US$5,000, and US$50,000</th><td data-c="Status">Partially verified · <a href="https://www.evalcases.com/cases/opus-5-6-same-room-three-budgets" target="_blank" rel="noopener">@mika_systems</a></td><td data-c="What you can do">a proposal with three price levels (<a href="#parte-2">path 2</a>); <a href="#cena-quarto-tres-precos">see our scene</a></td></tr>
 <tr><th>7. A 3D apartment with price tags on the furniture</th><td data-c="Status">Partially verified; made with Opus 5.5 · <a href="https://github.com/davidfromkansas/playground/pull/38" target="_blank" rel="noopener">@davidfromkansas</a></td><td data-c="What you can do">a showcase for a thrift store, property, or inventory (<a href="#parte-2">path 2</a>)</td></tr>
 <tr><th>8. A house floor plan with 13,747 objects</th><td data-c="Status">Partially verified · <a href="https://x.com/Solvaix/status/2135464430284464411" target="_blank" rel="noopener">@Solvaix</a></td><td data-c="What you can do">bring your organized idea to an architect; it's not for construction (<a href="#parte-2">path 2</a>)</td></tr>
 <tr><th>9. A desk octopus that hides when someone gets close</th><td data-c="Status">Verified; assembled by hand · <a href="https://x.com/dfeinition/status/2135100077215461639" target="_blank" rel="noopener">@dfeinition</a></td><td data-c="What you can do">a custom giveaway or stand made on a 3D printer</td></tr>
@@ -1044,6 +1044,7 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 <li><div><strong>Studio</strong><span>the movie lens, the program that draws the video, and the one that checks it.</span></div></li>
 <li><div><strong>Inside the clock</strong><span>the test scene, with all six steps to compare.</span></div></li>
 <li><div><strong>The house that opens up</strong><span>the scene a new AI session made by reading only the kit.</span></div></li>
+<li><div><strong><a href="#cenas">The same bedroom, three ways</a></strong><span>basic, mid-range, and high-end, to adapt to your own proposal.</span></div></li>
 <li><div><strong><a href="https://github.com/inematds/video-codecc56/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Playbook</a></strong><span>from an empty folder to your first checked video.</span></div></li>
 </ul></div>
 </div>
@@ -1105,6 +1106,8 @@ If it's not a video, use the closest prompt in PEDIDOS.md and show me a sample b
 
 
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
 <!-- VIDEOS:FIM -->
 </div></section>
 
@@ -1205,6 +1208,42 @@ node estudio/render.mjs filmes/casa --gpu --largura 1080 --altura 1920 --saida s
 <li><div><strong>What the AI fixed by looking at the images</strong><span>a cut-off chimney, an eave blocking the window, a gap in the roof tiles, a dark scene, a plant leaf poking through the wall, and a crisscross pattern in the image grain. To brighten the scene, the exposure went from 1.25 to 3.0.</span></div></li>
 <li><div><strong>What is still weak</strong><span>the orange skylight came out flat, and in the horizontal video, the opened house fills only a third of the width.</span></div></li>
 <li><div><strong>The clock was different</strong><span>it didn't come from a single prompt. It was made through conversation, round by round, while we were building the studio. That's why there is no prompt for it to copy.</span></div></li>
+</ul>
+</div></div></section>
+
+<section id="cenas"><div class="wrap"><div class="col">
+<p class="kicker">Ready-made scenes</p>
+<h2>Ready-made scenes to open, copy, and change</h2>
+<p class="sub">We took ideas from the table and made our own version, from scratch, in code. Each scene comes with the video, the prompt, the commands, and what is still weak. New scenes show up here as they're ready.</p>
+<h3 id="cena-quarto-tres-precos">The same bedroom, three ways</h3>
+<p>One empty bedroom becomes three: basic, mid-range, and high-end. Use it as a model for a three-tier proposal for decorating, remodeling, or a store. The furniture is made up, and the scene shows no price: you add the price yourself, in your proposal.</p>
+<figure class="filme"><video controls loop muted playsinline preload="metadata" width="1280" height="720" poster="/video-codecc56/guia/assets/quarto-tres-precos-capa.jpg" src="../assets/quarto-tres-precos.mp4" aria-label="A model bedroom gets basic, mid-range, and high-end furniture; at the end, all three appear side by side"></video><figcaption>12 seconds, with sound (unmute the video to hear it). Inspired by <a href="https://www.evalcases.com/cases/opus-5-6-same-room-three-budgets" target="_blank" rel="noopener">@mika_systems</a>, case 6 in the table. The scene is our own: we didn't see or copy the author's code.</figcaption></figure>
+<div class="pedido copia">
+<div class="pedido-barra">
+<p><b>The prompt:</b> the first line sums up the rules for every scene; the rest is the brief we used. <a href="#comecar">Open the AI</a> inside the kit, paste it, and swap in your own idea.</p>
+<button class="btn" type="button" data-copia="cq1">Copy the bedroom prompt</button>
+</div>
+<pre id="cq1">Read MANUAL.md and make the scene in the brief below, from start to finish. Open every image and fix the three worst flaws in each round. Nothing downloaded from the internet, no brands, and no faces.
+
+NAME: quarto-tres-precos
+TYPE: film
+SCENE FOLDER: filmes/quarto-tres-precos/
+WHAT TO DO: The same empty bedroom becomes three bedrooms: basic, mid-range, and high-end. Furniture comes in and gets swapped in place, with the camera still or orbiting very slowly. 12 s. Each tier shows up in the scene as a small sign, 1, 2, and 3, with no made-up price. Frame to remember: the three bedrooms side by side at the end. Sound: a tap of wood and fabric each time a piece snaps into place.</pre>
+</div>
+<p>This folder is already in the kit, with the finished scene. To make your own, change the name and the folder. To change only the furniture, colors, or timing of this one, follow the list in the <a href="https://github.com/inematds/video-codecc56/blob/main/filmes/quarto-tres-precos/LEIA.en.md" target="_blank" rel="noopener">scene's instructions</a>.</p>
+<div class="pedido copia">
+<div class="pedido-barra">
+<p><b>The commands:</b> draft, horizontal video, vertical video, and check. The AI runs them on its own; without a graphics card, remove <code>--gpu</code>.</p>
+<button class="btn" type="button" data-copia="cq2">Copy the commands</button>
+</div>
+<pre id="cq2">node estudio/render.mjs filmes/quarto-tres-precos --gpu --quadros 3.2,6.1,11.8 --largura 1280 --altura 720 --amostras 8 --saida saida/quarto-r1
+node estudio/render.mjs filmes/quarto-tres-precos --gpu --saida saida/quarto
+node estudio/render.mjs filmes/quarto-tres-precos --gpu --largura 1080 --altura 1920 --saida saida/quarto-em-pe
+python3 estudio/conferir.py saida/quarto/quarto-tres-precos.mp4 --folha saida/quarto/folha.jpg</pre>
+</div>
+<ul class="lista sim">
+<li><div><strong>How long it took</strong><span>nine rounds of images, in two AI sessions that add up to a little over four hours. Much of that was waiting for the graphics card and hunting down a black-frame bug, now fixed in the kit. The final render of the horizontal video took 1 min 53 s.</span></div></li>
+<li><div><strong>What is still weak</strong><span>the rug in bedroom 3 has bluish speckles up close; the final horizontal frame has empty background at the top and bottom; the switch from bedroom 2 to 3 is fast; in the vertical version, the bedrooms are stacked and a cable runs in front of the furniture.</span></div></li>
 </ul>
 </div></div></section>
 

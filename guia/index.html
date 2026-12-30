@@ -501,7 +501,7 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 .placa.est{border-style:dashed;border-color:var(--amb)}.placa.nao{border-color:var(--bad);background:var(--badbg)}
 .fundo .tabela.empilha th{white-space:normal}
 @media(max-width:680px){.trilha{position:static;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.vitrine{grid-template-columns:1fr 1fr;gap:12px}}
-#como-fizemos h3{margin:38px 0 8px}#como-fizemos .pedido{margin-top:16px}#como-fizemos .lista{margin-top:14px}#como-fizemos .pedido-barra p{flex:1 1 220px}
+#cenas .pedido+p{margin-top:14px}:is(#como-fizemos,#cenas) h3{margin:38px 0 8px}:is(#como-fizemos,#cenas) .pedido{margin-top:16px}:is(#como-fizemos,#cenas) .lista{margin-top:14px}:is(#como-fizemos,#cenas) .pedido-barra p{flex:1 1 220px}
 </style>
 </head>
 <body>
@@ -802,7 +802,7 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 <tr><th>3. A vida de um esquilo, pelos olhos dele: 30 segundos, 2.479 linhas de código</th><td data-c="Situação">Conferido, código aberto · <a href="https://github.com/Zambrini/squirrel-view-opus-5-6" target="_blank" rel="noopener">@DanielZambrini</a></td><td data-c="O que você pode fazer">contar uma história pelos olhos de alguém ou de um objeto (<a href="#parte-1">caminho 1</a>)</td></tr>
 <tr><th>4. Jogo de skate no navegador</th><td data-c="Situação">Conferido; o visual veio de outros geradores · <a href="https://x.com/higgsfield_ai/status/2136478641848463818" target="_blank" rel="noopener">@higgsfield_ai</a></td><td data-c="O que você pode fazer">jogo curto para marca, evento ou escola</td></tr>
 <tr><th>5. Jogo de surfe no navegador</th><td data-c="Situação">Autor sem confirmação</td><td data-c="O que você pode fazer">jogo de uma tecla para divulgar um lugar</td></tr>
-<tr><th>6. O mesmo quarto por US$ 500, US$ 5.000 e US$ 50.000</th><td data-c="Situação">Em parte · <a href="https://www.evalcases.com/cases/opus-5-6-same-room-three-budgets" target="_blank" rel="noopener">@mika_systems</a></td><td data-c="O que você pode fazer">proposta em três faixas de preço (<a href="#parte-2">caminho 2</a>)</td></tr>
+<tr><th>6. O mesmo quarto por US$ 500, US$ 5.000 e US$ 50.000</th><td data-c="Situação">Em parte · <a href="https://www.evalcases.com/cases/opus-5-6-same-room-three-budgets" target="_blank" rel="noopener">@mika_systems</a></td><td data-c="O que você pode fazer">proposta em três faixas de preço (<a href="#parte-2">caminho 2</a>); <a href="#cena-quarto-tres-precos">veja a nossa cena</a></td></tr>
 <tr><th>7. Apartamento em 3D com etiqueta de preço nos móveis</th><td data-c="Situação">Em parte; feito com o Opus 5.5 · <a href="https://github.com/davidfromkansas/playground/pull/38" target="_blank" rel="noopener">@davidfromkansas</a></td><td data-c="O que você pode fazer">vitrine para brechó, imóvel ou estoque (<a href="#parte-2">caminho 2</a>)</td></tr>
 <tr><th>8. Planta de casa com 13.747 objetos</th><td data-c="Situação">Em parte · <a href="https://x.com/Solvaix/status/2135464430284464411" target="_blank" rel="noopener">@Solvaix</a></td><td data-c="O que você pode fazer">levar a ideia organizada ao arquiteto; não serve para construir (<a href="#parte-2">caminho 2</a>)</td></tr>
 <tr><th>9. Polvo de mesa que se esconde quando alguém chega perto</th><td data-c="Situação">Conferido; montado à mão · <a href="https://x.com/dfeinition/status/2135100077215461639" target="_blank" rel="noopener">@dfeinition</a></td><td data-c="O que você pode fazer">brinde ou suporte sob medida na impressora 3D</td></tr>
@@ -904,6 +904,7 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
 <li><div><strong>Estúdio</strong><span>a lente de cinema, o programa que desenha o vídeo e o que confere.</span></div></li>
 <li><div><strong>O relógio por dentro</strong><span>a cena de prova, com os seis degraus para comparar.</span></div></li>
 <li><div><strong>A casa que se abre</strong><span>a cena que uma sessão nova da IA fez lendo só o kit.</span></div></li>
+<li><div><strong><a href="#cenas">O mesmo quarto, três jeitos</a></strong><span>simples, médio e caprichado, para adaptar à sua proposta.</span></div></li>
 <li><div><strong><a href="https://github.com/inematds/video-codecc56/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Playbook</a></strong><span>da pasta vazia ao primeiro vídeo conferido.</span></div></li>
 </ul></div>
 </div>
@@ -1036,6 +1037,42 @@ node estudio/render.mjs filmes/casa --gpu --largura 1080 --altura 1920 --saida s
 <li><div><strong>O relógio foi diferente</strong><span>não nasceu de um pedido único. Foi feito em conversa, rodada por rodada, junto com o estúdio. Por isso não há um pedido dele para copiar.</span></div></li>
 </ul>
 </div></div></section>
+<section id="cenas"><div class="wrap"><div class="col">
+<p class="kicker">Cenas prontas</p>
+<h2>Cenas prontas para abrir, copiar e trocar</h2>
+<p class="sub">Pegamos ideias da tabela e fizemos a nossa versão, do zero, em código. Cada cena vem com o vídeo, o pedido, os comandos e o que ainda ficou fraco. Novas cenas entram aqui conforme ficam prontas.</p>
+<h3 id="cena-quarto-tres-precos">O mesmo quarto, três jeitos</h3>
+<p>Um quarto vazio vira três: simples, médio e caprichado. Serve de modelo para uma proposta em três faixas, de decoração, reforma ou loja. Os móveis são inventados e não há preço na cena: o preço é você quem põe, na sua proposta.</p>
+<figure class="filme"><video controls loop muted playsinline preload="metadata" width="1280" height="720" poster="/video-codecc56/guia/assets/quarto-tres-precos-capa.jpg" src="assets/quarto-tres-precos.mp4" aria-label="Um quarto em maquete recebe móveis simples, médios e caprichados; no fim, os três aparecem lado a lado"></video><figcaption>12 segundos, com som (ligue no vídeo). Inspirado em <a href="https://www.evalcases.com/cases/opus-5-6-same-room-three-budgets" target="_blank" rel="noopener">@mika_systems</a>, caso 6 da tabela. A cena é nossa: não vimos nem copiamos o código do autor.</figcaption></figure>
+<div class="pedido copia">
+<div class="pedido-barra">
+<p><b>O pedido:</b> a primeira linha resume as regras que valem para toda cena; o resto é a ficha que usamos. <a href="#comecar">Abra a IA</a> dentro do kit, cole e troque pela sua ideia.</p>
+<button class="btn" type="button" data-copia="cq1">Copiar o pedido do quarto</button>
+</div>
+<pre id="cq1">Leia o MANUAL.md e faça a cena da ficha abaixo, do começo ao fim. Abra cada imagem e corrija os três piores defeitos por rodada. Nada baixado da internet, nenhuma marca e nenhum rosto.
+
+NOME: quarto-tres-precos
+TIPO: filme
+PASTA DA CENA: filmes/quarto-tres-precos/
+O QUE FAZER: O mesmo quarto vazio vira três quartos: simples, médio e caprichado. Móveis entram e se trocam no lugar, câmera parada ou em giro bem lento. 12 s. A faixa aparece na cena como plaquinha 1, 2 e 3, sem inventar preço. Quadro para lembrar: os três quartos lado a lado no final. Som: toque de madeira e tecido em cada encaixe.</pre>
+</div>
+<p>Essa pasta já existe no kit, com a cena pronta. Para fazer a sua, troque o nome e a pasta. Para só mudar móveis, cores ou tempos desta, siga a lista do <a href="https://github.com/inematds/video-codecc56/blob/main/filmes/quarto-tres-precos/LEIA.md" target="_blank" rel="noopener">LEIA.md da cena</a>.</p>
+<div class="pedido copia">
+<div class="pedido-barra">
+<p><b>Os comandos:</b> rascunho, filme deitado, filme em pé e conferência. A IA roda sozinha; sem placa de vídeo, tire o <code>--gpu</code>.</p>
+<button class="btn" type="button" data-copia="cq2">Copiar os comandos</button>
+</div>
+<pre id="cq2">node estudio/render.mjs filmes/quarto-tres-precos --gpu --quadros 3.2,6.1,11.8 --largura 1280 --altura 720 --amostras 8 --saida saida/quarto-r1
+node estudio/render.mjs filmes/quarto-tres-precos --gpu --saida saida/quarto
+node estudio/render.mjs filmes/quarto-tres-precos --gpu --largura 1080 --altura 1920 --saida saida/quarto-em-pe
+python3 estudio/conferir.py saida/quarto/quarto-tres-precos.mp4 --folha saida/quarto/folha.jpg</pre>
+</div>
+<ul class="lista sim">
+<li><div><strong>Quanto levou</strong><span>nove rodadas de imagem, em duas sessões da IA que somam pouco mais de quatro horas. Boa parte foi espera pela placa de vídeo e a caça a um defeito de quadro preto, já corrigido no kit. O desenho final do vídeo deitado levou 1 min 53 s.</span></div></li>
+<li><div><strong>O que ainda está fraco</strong><span>o tapete do quarto 3 tem salpicos azulados de perto; no quadro final deitado sobra fundo vazio em cima e embaixo; a troca do quarto 2 para o 3 é rápida; em pé, os quartos ficam um sobre o outro e um cabo passa na frente dos móveis.</span></div></li>
+</ul>
+</div></div></section>
+
 <section id="perguntas"><div class="wrap"><div class="col">
 <p class="kicker">Perguntas</p>
 <h2>Perguntas antes de começar</h2>
